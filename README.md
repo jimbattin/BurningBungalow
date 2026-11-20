@@ -1,6 +1,15 @@
-# BurningBungalow Digital Signal Processing Pedal (125B)
+# BurningBungalow DSP Pedal (125B)
 
-BurningBungalow is a compact effect pedal for the [Electrosmith Daisy Seed](https://electro-smith.com/products/daisy-seed). It is a fork of the [Hothouse Digital Signal Processing Pedal](https://github.com/clevelandmusicco/open-source-pedals/tree/main/hothouse) by [Cleveland Music Co.](https://clevelandmusicco.com), with the board files converted to KiCad and an expression pedal input, a MIDI input and a MIDI output added to the main PCB. See [Credits And License](#credits-and-license).
+BurningBungalow is a compact effect pedal for the [Electrosmith Daisy Seed](https://electro-smith.com/products/daisy-seed).
+It is a fork of the [Hothouse Digital Signal Processing Pedal](https://github.com/clevelandmusicco/open-source-pedals/tree/main/hothouse) by [Cleveland Music Co.](https://clevelandmusicco.com), with the following changes:
+- Expression pedal input
+- MIDI input (TRS Type A)
+- MIDI output (TRS Type A)
+- Board files converted to KiCad
+
+The expression and MIDI ports are optionally populated, surfaced on the pedal enclosure via panel-mounted 3.5mm jacks on either side of the enclosure.
+
+See [Credits And License](#credits-and-license).
 
 The Hothouse's pots, switches, LEDs and audio connections are still on the same Daisy Seed pins, so code written for the Hothouse is expected to run unchanged: compile and flash any of the code in [the official Hothouse repository](https://github.com/clevelandmusicco/HothouseExamples), use the [Daisy Web Programmer](https://electro-smith.github.io/Programmer/) with the [pre-compiled binaries](https://github.com/clevelandmusicco/HothouseExamples/releases), or [write your own DSP code](https://github.com/clevelandmusicco/HothouseExamples/wiki/Creating-your-own-effects). The expression and MIDI connections are additions that firmware has to set up; none is provided here.
 
