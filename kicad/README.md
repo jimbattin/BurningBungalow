@@ -1,6 +1,8 @@
 # BurningBungalow KiCad Projects
 
-KiCad 10 versions of the three BurningBungalow boards. They were converted from the Eagle 9.6.2 files of the [Hothouse](https://github.com/clevelandmusicco/open-source-pedals/tree/d128145407931f273000ef2ec0bb7d3c7c7a1ada/hothouse/eagle) by Cleveland Music Co., which BurningBungalow is forked from, and the main board then gained an expression pedal input, a MIDI input and a MIDI output that the Eagle files do not have. The projects and their files keep the original `hothouse-` names. See [Credits And License](../README.md#credits-and-license).
+KiCad 10 versions of the three BurningBungalow boards. They were converted from the Eagle 9.6.2 files of the [Hothouse](https://github.com/clevelandmusicco/open-source-pedals/tree/d128145407931f273000ef2ec0bb7d3c7c7a1ada/hothouse/eagle) by Cleveland Music Co., which BurningBungalow is forked from, and the main board then gained an expression pedal input, a MIDI input and a MIDI output that the original does not have. The projects and their files keep the original `hothouse-` names. See [Credits And License](../README.md#credits-and-license).
+
+This repository holds no Eagle files and no gerber files. Where this document compares the KiCad boards with the Eagle design, its drill file or its gerbers, it means those of the original Hothouse.
 
 * [Projects](#projects)
 * [Schematics](#schematics)
@@ -98,7 +100,7 @@ The pin is `seed::A0` (the same pin as `seed::D15`) in libDaisy. The six pots al
 
 <img alt="Expression input on the PCB" src="doc/exp-pcb.png" width="420" />
 
-The parts sit at the board edge beside `SW_1`. Positions are in mm from the lower-left corner of the board outline, x to the right and y up, as in the Eagle file and `CPL.csv`. KiCad's own y coordinates are the negative of these.
+The parts sit at the board edge beside `SW_1`. Positions are in mm from the lower-left corner of the board outline, x to the right and y up, as in the original Eagle board and `CPL.csv`. KiCad's own y coordinates are the negative of these.
 
 | REF | FOOTPRINT | X | Y | ROTATION |
 | :---: | :--- | :---: | :---: | :---: |
@@ -451,11 +453,10 @@ The `PWR` hole is 0.03mm larger because the original round hole sat 0.03mm off t
 
 | FILE IN `../fabrication` | SOURCE |
 | :--- | :--- |
-| `hothouse-no-branding.zip` | Plotted from the KiCad main board, including the expression input, the MIDI input and the MIDI output |
-| `hothouse-io-no-branding.zip`, `hothouse-switching-no-branding.zip` | Original Eagle output, unchanged |
-| `BOM.csv`, `BOM.xls`, `CPL.csv`, `CPL.xls` | Original files with the four expression input parts, the five MIDI input parts and the two MIDI output resistors added |
+| `BOM.csv`, `BOM.xls`, `CPL.csv`, `CPL.xls` | The original Hothouse files with the four expression input parts, the five MIDI input parts and the two MIDI output resistors added |
+| `hothouse-drill-template.pdf` | The original Hothouse drill template, unchanged |
 
-To regenerate the main board zip, run these in `hothouse-no-branding` and zip the resulting gerber and drill files without the `.gbrjob` file:
+Gerber files are not kept in this repository. To plot them for the main board, run these in `hothouse-no-branding`. The fabricator needs the nine gerber files and the drill file they write to `out/`, without the `.gbrjob` file:
 
 ```
 kicad-cli pcb export gerbers -o out/ --layers F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts --subtract-soldermask --check-zones hothouse-no-branding.kicad_pcb
@@ -464,7 +465,7 @@ kicad-cli pcb export drill -o out/ --format excellon --excellon-units mm hothous
 
 Do not regenerate `CPL.csv` from KiCad. Its existing rows carry hand-tuned JLCPCB rotations and offsets (for example IC1 at 270 degrees) that a position export would lose; add or edit rows by hand.
 
-The I/O and switching zips still build the same boards as the KiCad files. If they are ever re-plotted from KiCad, the slots move from the outline gerber to the drill file, and the I/O board's silkscreen will read `INPUT0`, `OUTPUT0` and `PWR0` unless those references are changed first. Apart from holes, slots and outline, the KiCad plots of those two boards have not been compared with the Eagle gerbers.
+On the I/O and switching boards, a KiCad plot puts the slots in the drill file rather than the outline gerber, and the I/O board's silkscreen reads `INPUT0`, `OUTPUT0` and `PWR0` unless those references are changed first. Apart from holes, slots and outline, KiCad plots of those two boards have not been compared with the original gerbers.
 
 ## Rule Check Status
 
@@ -487,7 +488,7 @@ kicad-cli pcb drc --schematic-parity --severity-all <name>.kicad_pcb
 
 ## Known Differences And Open Points
 
-* **Bottom silkscreen of the main board.** The Eagle board has pot outlines, circles around the Seed pins and switch outlines on its bottom silkscreen layer, but the Eagle gerber that was fabricated before contains only the pot and switch names. The KiCad plot prints all of it. To match the earlier boards, move those outlines to a documentation layer and re-plot.
+* **Bottom silkscreen of the main board.** The original Eagle board has pot outlines, circles around the Seed pins and switch outlines on its bottom silkscreen layer, but the original gerber contains only the pot and switch names. A KiCad plot prints all of it. To match the original boards, move those outlines to a documentation layer before plotting.
 * **`R`, `T`, `S` labels.** A plastic pin header fitted to `J4`, `J5` or `J6` partly covers them. They are fully visible when the leads are soldered straight to the pads.
 * **Jack hole positions.** The expression jack's is computed, not measured. See [Jack, Wiring And Enclosure](#jack-wiring-and-enclosure). The two MIDI jacks have none.
 * **MIDI placement rotations.** The `CPL.csv` rotations of IC3 and D2 are not confirmed with JLCPCB. See [Assembly Files](#assembly-files-1).
@@ -495,5 +496,5 @@ kicad-cli pcb drc --schematic-parity --severity-all <name>.kicad_pcb
 * **MIDI output short.** A TS (mono) plug in the MIDI output jack overloads R23. See [MIDI Output](#circuit-2).
 * **MIDI output noise.** `MIDI_TX` runs next to the Seed's audio input pads and the loop current is switched on `3V3_A`. Neither effect was estimated or measured. See [Layout Near Audio](#layout-near-audio) and [3.3V Load](#33v-load).
 * **`J6` clearances.** The distances to C17 and to the `SW_2` toggle body are tight, and the toggle body width is assumed. See [PCB](#pcb-2).
-* **Gerber differences.** The main board gerbers now come from KiCad, so silkscreen fonts differ slightly from the Eagle output. Hole positions were compared numerically. Silkscreen, top paste, top solder mask and outline were compared by eye. The copper layers were not compared gerber to gerber; they rest on the import, the netlist comparison and the connectivity check.
+* **Gerber differences.** Gerbers plotted from the KiCad main board differ slightly from the original ones in their silkscreen fonts. When they were compared, hole positions were compared numerically, and silkscreen, top paste, top solder mask and outline by eye. The copper layers were not compared gerber to gerber; they rest on the import, the netlist comparison and the connectivity check.
 * **Editor check.** The projects, including the redrawn schematics, were built and checked with KiCad's command-line tools and scripts. Open them in the KiCad editors once before ordering boards.

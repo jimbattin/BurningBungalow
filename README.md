@@ -36,34 +36,23 @@ The main PCB is designed for a mix of through-hole and surface-mount components,
 
 Cleveland Music Co. removed all of its commercial branding from the original PCBs and files, and none has been added here.
 
-### eagle Directory
-
-For each of the three boards, you will find four files:
-
-* An Eagle schematic (`.sch`)
-* An Eagle board (`.brd`)
-* An Eagle library (`.lbr`) for the devices and footprints specific to the board layout
-* A PDF schematic
-
-All the files were created with Eagle 9.6.2 "free". Having separate files for each board provides flexibility; not everyone will want to modify or fab all three PCBs.
-
 ### kicad Directory
 
-KiCad 10 conversions of the three Eagle projects, one directory per board, named as in the `eagle` directory. Each contains:
+KiCad 10 conversions of the three original Hothouse Eagle projects, one directory per board. Each contains:
 
 * A KiCad project (`.kicad_pro`), schematic (`.kicad_sch`) and board (`.kicad_pcb`)
 * The symbol library (`-eagle-import.kicad_sym`) and footprint library (`.pretty`) imported from the Eagle library
 * A PDF schematic
 
-The switching and I/O boards are straight conversions of the Eagle files. The main board (`hothouse-no-branding`) additionally carries the [expression pedal input](#expression-pedal-input), the [MIDI input](#midi-input) and the [MIDI output](#midi-output), which do not exist in the Eagle files.
+The switching and I/O boards are straight conversions of the original Eagle boards. The main board (`hothouse-no-branding`) additionally carries the [expression pedal input](#expression-pedal-input), the [MIDI input](#midi-input) and the [MIDI output](#midi-output), which the original does not have.
 
-Where the Eagle boards have a round hole plus a slot on the `Milling` layer (the DC jack and footswitch pads), the KiCad boards have a single plated oval hole of the same size in the same place, so the slots are in the drill file rather than the board outline. One DC jack slot is 0.03mm larger to take in the original round hole.
+Where the original Eagle boards have a round hole plus a slot on the `Milling` layer (the DC jack and footswitch pads), the KiCad boards have a single plated oval hole of the same size in the same place, so the slots are in the drill file rather than the board outline. One DC jack slot is 0.03mm larger to take in the original round hole.
 
 See [kicad/README.md](kicad/README.md) for the conversion notes, the expression, MIDI input and MIDI output designs, the 3.3V load estimate and the rule check status.
 
 ### fabrication Directory
 
-There is a zip of the gerber files for each board following the same naming convention as the `eagle` directory. `hothouse-no-branding.zip` is plotted from the KiCad project and includes the expression pedal input, the MIDI input and the MIDI output; the other two zips are the original Eagle output. A BOM and CPS file in `.csv` and `.xls` formats is provided for use with `hothouse-no-branding.zip`. You'll also find a DIY drill template in `.pdf` format for those wanting to drill their own 125B enclosures.
+A BOM and CPL file in `.csv` and `.xls` formats is provided for assembly of the main board. You'll also find a DIY drill template in `.pdf` format for those wanting to drill their own 125B enclosures. Gerber files are not included; plot them from the KiCad projects as described under [Fabrication Outputs](kicad/README.md#fabrication-outputs).
 
 ## Expression Pedal Input
 
