@@ -240,7 +240,7 @@
 			(width 0.1524)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "14f3f0cb-478e-4ac8-8412-d4e5560bef60")
 	)
 	(fp_line
@@ -250,7 +250,7 @@
 			(width 0.1524)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "32a2f877-9099-434a-a5c8-16d87075db10")
 	)
 	(fp_line
@@ -260,7 +260,7 @@
 			(width 0.1524)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "c1d10f00-59d2-4c8a-a313-8109a21fe4fb")
 	)
 	(fp_line
@@ -270,7 +270,7 @@
 			(width 0.1524)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "7094975b-9787-449b-b814-a8b4f8ca0723")
 	)
 	(fp_line
@@ -280,7 +280,7 @@
 			(width 0.1524)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "6fe01ee5-80d8-4ba3-a113-a40622cd49e8")
 	)
 	(fp_line
@@ -290,7 +290,7 @@
 			(width 0.1524)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "2ca6f351-8a6b-4e2d-83e0-4bc8f616a33e")
 	)
 	(fp_line
@@ -300,7 +300,7 @@
 			(width 0.127)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "146b8421-f4ae-4eba-b6c4-a2c1c7c5bba9")
 	)
 	(fp_line
@@ -310,7 +310,7 @@
 			(width 0.127)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "1398654d-9d8c-4d2c-be3f-c341e6c278d5")
 	)
 	(fp_line
@@ -320,7 +320,7 @@
 			(width 0.1524)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "cb5863fb-ca07-4c5c-9975-c0f92f7e04cc")
 	)
 	(fp_line
@@ -330,7 +330,7 @@
 			(width 0.1524)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "d8ee3319-8e72-4ec9-aa93-520f08d0de37")
 	)
 	(fp_line
@@ -340,7 +340,7 @@
 			(width 0.1524)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "f2381035-0928-4c27-a59c-1cc164c1f9d2")
 	)
 	(fp_line
@@ -350,7 +350,7 @@
 			(width 0.1524)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "8b59fa28-42a0-407e-aa80-8c0c91b38cfb")
 	)
 	(fp_line
@@ -360,7 +360,7 @@
 			(width 0.1524)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "fe078317-74ad-4078-98ac-5d465f365c6d")
 	)
 	(fp_line
@@ -370,7 +370,7 @@
 			(width 0.1524)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "dd19aa2a-3829-410e-a0a9-5366d83dc826")
 	)
 	(fp_circle
@@ -381,7 +381,7 @@
 			(type solid)
 		)
 		(fill no)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "5343fef5-d5c7-4c63-a2c9-9cd3864b9906")
 	)
 	(fp_text user "SOLDER"
@@ -409,7 +409,7 @@
 	)
 	(fp_text user "SWITCH"
 		(at 2.032 0 90)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 		(uuid "6402cbfa-3211-4952-b76f-add4d55d53da")
 		(effects
 			(font

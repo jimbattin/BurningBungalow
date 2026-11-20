@@ -262,9 +262,14 @@ Added to [`../fabrication/BOM.csv`](../fabrication/BOM.csv) and [`../fabrication
 | C20 | 100n | C14663 (existing line) | 41.7 | 14.63 | 90 |
 | C21 | 100n | C14663 (existing line) | 43.2 | 7.65 | 180 |
 | D2 | 1N4148WS, SOD-323 | C2128 | 36.15 | 6.9 | 90 |
-| IC3 | TLP2361, SO6 | C107626 | 40 | 11 | 270 |
+| IC3 | TLP2361, SO6 | C107626 | 40 | 11 | 180 |
 
-IC3's 270 applies the same -90 degree JLCPCB offset the file already uses for IC1 and IC2; D2's 90 is the board rotation unchanged, as for D1. Neither rotation has been confirmed with JLCPCB. Check both in the placement preview when ordering: IC3 pin 1 must be at CPL (36.85, 12.27) and D2's cathode at CPL (36.15, 5.85).
+JLCPCB counts a rotation counter-clockwise from the footprint in its own parts library, so each rotation depends on how that footprint is drawn. The footprints were read from JLCPCB's EasyEDA component data:
+
+* **IC3:** the TLP2361 footprint (`OPTO-SMD-5_L3.7-W4.6-P1.27-LS7.0-BR`) has pin 1 at the lower right. 180 puts it at the upper left, where the board has it. The 270 used for IC1 does not apply; the SOIC-14 footprint has pin 1 at the lower left.
+* **D2:** the 1N4148WS footprint has its cathode (pad 1) on the left. 90 puts it at the bottom, as for D1.
+
+The same reading gives the rotations the file already had from the earlier fabrication run: IC1 270, IC2 180, D1 90. Neither new rotation has been seen in a JLCPCB placement preview. Check both when ordering: IC3 pin 1 must be at CPL (36.85, 12.27) and D2's cathode at CPL (36.15, 5.85).
 
 `J5` and the jack are through-hole parts fitted by hand and are not in the BOM or CPL.
 
@@ -405,7 +410,7 @@ The conversion keeps the netlist, copper, holes and outline of the Eagle boards.
 
 * **Net names.** Eagle's unnamed nets (`N$1` and so on) take KiCad's generated names, for example `Net-(C1-Pad1)`. Named nets are unchanged.
 * **References.** KiCad requires a reference to end in a digit, so the importer appended `0` to `INPUT`, `OUTPUT` and `PWR` on the I/O board.
-* **Design rules.** The Eagle rules are in each `.kicad_pro`: clearance 0.127mm, minimum track 0.127mm, copper to edge 0.1778mm, minimum hole 0.3mm. The default net class is 0.254mm tracks with 0.604mm / 0.35mm vias.
+* **Design rules.** The Eagle rules are in each `.kicad_pro`: clearance 0.127mm, minimum track 0.127mm, copper to edge 0.1778mm (0.3mm on the main board, see Plane edge below), minimum hole 0.3mm. The default net class is 0.254mm tracks with 0.604mm / 0.35mm vias.
 * **Symbol fields.** Fields such as `MANUFACTURER_PART_NUMBER` and `PROD_ID` are copied from the symbols to the footprints as hidden fields, so the board and schematic agree.
 * **Mechanical footprints.** The OSHW logo (`U$1`) and, on the main board, the 125B drill outline (`U$2`) have no schematic symbol. They are marked board-only and excluded from the BOM and position files.
 * **Schematic rule check.** No-connect flags are on the unused pins (12 Daisy Seed pins on the main board, 2 switch contacts on the I/O output jack). Supply rails with no driving pin have a `PWR_FLAG`. Some imported pin types were corrected: the regulator's `IN` and `OUT` were typed the wrong way round, supply pins on the Seed, op-amp and regulator are now power inputs, the Seed's `+3V3_A` pin is a power output, and the diode, DC jack and the switching board's ground pad are passive. None of this changes a net.
@@ -422,6 +427,8 @@ The conversion keeps the netlist, copper, holes and outline of the Eagle boards.
 * **Pot and switch names.** Each of these parts has a name on the top and a mirrored name on the bottom. The importer put the mirrored one on the front; it is restored so the front reads as in the Eagle top silkscreen and the mirrored copy stays on the back.
 * **Value text.** The pots and C17 have no value in the Eagle board. Their value text is hidden on the board so that the schematic values, `B10K` and `100uF`, do not print on the silkscreen.
 * **Regulator tab.** IC2 is a SOT-89. Its tab pad, unconnected in Eagle, is numbered `2` so that it carries ground like the centre lead it is part of, and a short track inside the pad copper joins the two pads. No copper outside the pads changed.
+* **Plane edge.** The copper-to-edge rule is 0.3mm, so the back ground plane stops 0.30mm from the board edge. In the Eagle gerber it stops at 0.29mm. With Eagle's 0.1778mm rule KiCad filled the plane to 0.18mm, which is under JLCPCB's 0.2mm minimum for a routed edge. The pull-back takes the fill from 2271.8mm² to 2245.3mm². No other copper is within 1mm of the edge.
+* **Bottom silkscreen.** The Eagle board has pot outlines, circles around the Seed pins, switch outlines and a `SWITCH` label on its bottom silkscreen layer, but the Eagle gerber that was fabricated contains only the pot and switch names. The outlines and the label are on `B.Fab`, in the board and in the `.pretty` library, so the bottom silkscreen plots only the names. The top-row pot outlines reach 17mm past the board edge.
 
 **I/O and switching boards**
 
@@ -474,11 +481,13 @@ Checked with `kicad-cli` 10.0.8.
 
 | BOARD | ERC | DRC ERRORS | UNCONNECTED | SCHEMATIC PARITY | DRC WARNINGS |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Main | Clean | 0 | 0 | 0 | 377 |
+| Main | Clean | 0 | 0 | 0 | 216 |
 | I/O | Clean | 0 | 0 | 0 | 16 |
 | Switching | Clean | 0 | 0 | 0 | 23 |
 
-The warnings are about silkscreen: silkscreen crossing pads (clipped at the solder mask when plotted), reference text smaller than KiCad's default minimums (the Eagle text sizes), overlaps, and silkscreen near the board edge. Four on the main board are of other kinds: `J4`, `J5` and `J6` differ from their library footprint because the outline was removed, and a zero-length track stub is left over from Eagle.
+The warnings are about silkscreen: silkscreen crossing pads (clipped at the solder mask when plotted), reference text smaller than KiCad's default minimums (the Eagle text sizes), overlaps, and, on the I/O and switching boards, silkscreen near the board edge. Four on the main board are of other kinds: `J4`, `J5` and `J6` differ from their library footprint because the outline was removed, and a zero-length track stub is left over from Eagle.
+
+The main board was also checked against JLCPCB's published limits for 1 and 2 layer, 1oz boards, using the rule file [`JLCPCB-2L-1oz.kicad_dru`](https://github.com/Cimos/kicad-druid/blob/main/JLCPCB/JLCPCB-2L-1oz.kicad_dru) with one rule added that holds all copper 0.2mm from the board edge. It reports no errors. The rule file is not part of the project; to repeat the check, copy it next to the board as `hothouse-no-branding.kicad_dru` and run the DRC command below.
 
 To repeat the checks:
 
@@ -489,13 +498,14 @@ kicad-cli pcb drc --schematic-parity --severity-all <name>.kicad_pcb
 
 ## Known Differences And Open Points
 
-* **Bottom silkscreen of the main board.** The original Eagle board has pot outlines, circles around the Seed pins and switch outlines on its bottom silkscreen layer, but the original gerber contains only the pot and switch names. A KiCad plot prints all of it. To match the original boards, move those outlines to a documentation layer before plotting.
+* **Not yet fabricated.** The main board with the expression input, MIDI input and MIDI output has not been built. The original Hothouse main board and both daughterboards have.
+* **Thin silkscreen.** The top silkscreen text is 0.03 to 0.14mm thick and mostly 0.6mm high or less, as in the Eagle design; the new `R`, `T`, `S` and header labels are 0.10 to 0.12mm thick. JLCPCB's stated minimums are 0.15mm and 1.0mm, so small text may print faintly.
 * **`R`, `T`, `S` labels.** A plastic pin header fitted to `J4`, `J5` or `J6` partly covers them. They are fully visible when the leads are soldered straight to the pads.
 * **Jack hole positions.** All three are computed, not measured. The nearest part is 2.0mm from a jack nut. See the [clearance check](../fabrication/tayda-drill-template.md#clearance-check).
-* **MIDI placement rotations.** The `CPL.csv` rotations of IC3 and D2 are not confirmed with JLCPCB. See [Assembly Files](#assembly-files-1).
+* **MIDI placement rotations.** The `CPL.csv` rotations of IC3 and D2 are worked out from JLCPCB's library footprints but have not been seen in a placement preview. See [Assembly Files](#assembly-files-1).
 * **MIDI input noise.** The layout check found no significant path into the audio, but it is an estimate and has not been measured. See [Noise Check](#noise-check).
 * **MIDI output short.** A TS (mono) plug in the MIDI output jack overloads R23. See [MIDI Output](#circuit-2).
 * **MIDI output noise.** `MIDI_TX` runs next to the Seed's audio input pads and the loop current is switched on `3V3_A`. Neither effect was estimated or measured. See [Layout Near Audio](#layout-near-audio) and [3.3V Load](#33v-load).
 * **`J6` clearances.** The distances to C17 and to the `SW_2` toggle body are tight, and the toggle body width is assumed. See [PCB](#pcb-2).
-* **Gerber differences.** Gerbers plotted from the KiCad main board differ slightly from the original ones in their silkscreen fonts. When they were compared, hole positions were compared numerically, and silkscreen, top paste, top solder mask and outline by eye. The copper layers were not compared gerber to gerber; they rest on the import, the netlist comparison and the connectivity check.
+* **Gerber differences.** Gerbers plotted from the KiCad main board were compared with the original ones: each layer was rendered beside the original gerber and the two compared pixel by pixel. Front copper, both solder masks, top paste, the outline and all 142 original holes are the same, with the new parts added. What differs: silkscreen fonts; top silkscreen that Eagle printed over pads is clipped at the solder mask; the OSHW logo moved 0.7mm; and on the back copper the plane is cut around the new tracks, its thermal relief gaps are wider, and it fills a few pockets between Seed pins that Eagle left empty.
 * **Editor check.** The projects, including the redrawn schematics, were built and checked with KiCad's command-line tools and scripts. Open them in the KiCad editors once before ordering boards.
