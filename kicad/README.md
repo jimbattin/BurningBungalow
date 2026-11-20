@@ -125,12 +125,12 @@ Silkscreen: `EXP` above the header and `R`, `T`, `S` beside the pads. The header
 
 | ITEM | DETAIL |
 | :--- | :--- |
-| Jack | [Tayda SKU: A-7601](https://www.taydaelectronics.com/3-5-mm-low-profile-stereo-audio-jack-1.html), PJ-392A-1 3.5mm 3 Poles Audio Socket. Plastic body, M8 thread, mounted from outside the enclosure with the nut inside. 7.8mm in diameter and 17.2mm behind the flange including terminals |
+| Jack | [Tayda SKU: A-7601](https://www.taydaelectronics.com/3-5-mm-low-profile-stereo-audio-jack-1.html), PJ-392A-1 3.5mm 3 Poles Audio Socket. Plastic body, M8 thread, mounted from outside the enclosure with the nut inside. 7.8mm in diameter and 17.2mm behind the flange including terminals, so 15mm inside the 2.2mm wall of the Tayda enclosure |
 | Wiring | Tip to `J4` `T`, ring to `J4` `R`, sleeve to `J4` `S`. Leads of about 70mm; `J4` is on the opposite edge of the board from the jack |
-| Hole | 8.2mm diameter, on the right wall of the enclosure (the wall with the Daisy Seed USB hole) |
-| Hole centre | 21.3mm below the centre line of the face toward the footswitches, which is 39.0mm from the centre of the USB hole, and 20mm down from the face surface |
+| Hole | 8.2mm diameter, the lower of the two jack holes on the right wall of the enclosure (the wall with the Daisy Seed USB cutout) |
+| Hole centre | 20.5mm below the centre line of the face toward the footswitches and 26mm below the face surface. Tayda side E, X 8.5, Y -20.5 |
 
-The hole is in the middle of the 12mm gap between the lower edge of the main PCB and the switching daughterboard. The position is computed from the board files and has not been measured on a built pedal; the 20mm depth is a choice, not a constraint. Check the gap on a real unit before drilling. The hole is not on either drill template.
+The hole is in the 12mm gap between the lower edge of the main PCB and the switching daughterboard, 0.8mm nearer the main PCB than the middle of the gap, at a depth where the jack is above the level of the main PCB. The position is computed from the board files and the part datasheets and has not been measured on a built pedal. [`../fabrication/tayda-drill-template.md`](../fabrication/tayda-drill-template.md) has all three jack holes and the clearance check. The hole is not on the DIY drill template.
 
 `J4` is placed next to Seed pin 22 and the 3.3V track, which keeps the ADC trace short. Putting the header next to the jack instead would need an ADC trace of about 85mm across the board.
 
@@ -249,8 +249,8 @@ To confirm on a built board, record the output with the input shorted, once with
 | ITEM | DETAIL |
 | :--- | :--- |
 | Jack | Panel-mount 3.5mm TRS socket. An insulated one keeps the sleeve off the enclosure (see above) |
-| Wiring | Ring to `J5` `R`, tip to `J5` `T`, sleeve to `J5` `S`. Pad 1, the square one, is `R` |
-| Hole | Not defined. No position has been worked out for this jack, and it is not on either drill template |
+| Wiring | Ring to `J5` `R`, tip to `J5` `T`, sleeve to `J5` `S`. Pad 1, the square one, is `R`. Leads of about 60mm |
+| Hole | 8.2mm diameter, the upper of the two jack holes on the right wall: on the centre line of the face and 26mm below the face surface. Tayda side E, X 8.5, Y 0. It is over the corner of the main PCB beside `SW_3`. See [`../fabrication/tayda-drill-template.md`](../fabrication/tayda-drill-template.md#jack-holes) |
 
 ### Assembly Files
 
@@ -347,8 +347,8 @@ To confirm on a built board, run the test described under [Noise Check](#noise-c
 | ITEM | DETAIL |
 | :--- | :--- |
 | Jack | Panel-mount 3.5mm TRS socket. One with a metal bushing ties the enclosure to ground through the sleeve, which bypasses C21 of the MIDI input |
-| Wiring | Ring to `J6` `R`, tip to `J6` `T`, sleeve to `J6` `S`. Pad 1, the square one at the top, is `R` |
-| Hole | Not defined. No position has been worked out for this jack, and it is not on either drill template |
+| Wiring | Ring to `J6` `R`, tip to `J6` `T`, sleeve to `J6` `S`. Pad 1, the square one at the top, is `R`. Leads of about 45mm |
+| Hole | 8.2mm diameter, on the left wall: 20.5mm below the centre line of the face toward the footswitches and 26mm below the face surface. Tayda side C, X -8.5, Y -20.5. It is in the gap between the main PCB and the switching daughterboard, above the ribbon cable. See [`../fabrication/tayda-drill-template.md`](../fabrication/tayda-drill-template.md#jack-holes) |
 
 ### Assembly Files
 
@@ -455,6 +455,7 @@ The `PWR` hole is 0.03mm larger because the original round hole sat 0.03mm off t
 | :--- | :--- |
 | `BOM.csv`, `BOM.xls`, `CPL.csv`, `CPL.xls` | The original Hothouse files with the four expression input parts, the five MIDI input parts and the two MIDI output resistors added |
 | `hothouse-drill-template.pdf` | The original Hothouse drill template, unchanged |
+| `tayda-drill-template.md` | The hole list of Cleveland Music Co.'s Tayda drill template, with three holes added for the 3.5mm jacks |
 
 Gerber files are not kept in this repository. To plot them for the main board, run these in `hothouse-no-branding`. The fabricator needs the nine gerber files and the drill file they write to `out/`, without the `.gbrjob` file:
 
@@ -490,7 +491,7 @@ kicad-cli pcb drc --schematic-parity --severity-all <name>.kicad_pcb
 
 * **Bottom silkscreen of the main board.** The original Eagle board has pot outlines, circles around the Seed pins and switch outlines on its bottom silkscreen layer, but the original gerber contains only the pot and switch names. A KiCad plot prints all of it. To match the original boards, move those outlines to a documentation layer before plotting.
 * **`R`, `T`, `S` labels.** A plastic pin header fitted to `J4`, `J5` or `J6` partly covers them. They are fully visible when the leads are soldered straight to the pads.
-* **Jack hole positions.** The expression jack's is computed, not measured. See [Jack, Wiring And Enclosure](#jack-wiring-and-enclosure). The two MIDI jacks have none.
+* **Jack hole positions.** All three are computed, not measured. The nearest part is 2.0mm from a jack nut. See the [clearance check](../fabrication/tayda-drill-template.md#clearance-check).
 * **MIDI placement rotations.** The `CPL.csv` rotations of IC3 and D2 are not confirmed with JLCPCB. See [Assembly Files](#assembly-files-1).
 * **MIDI input noise.** The layout check found no significant path into the audio, but it is an estimate and has not been measured. See [Noise Check](#noise-check).
 * **MIDI output short.** A TS (mono) plug in the MIDI output jack overloads R23. See [MIDI Output](#circuit-2).

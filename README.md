@@ -4,7 +4,7 @@ BurningBungalow is a compact effect pedal for the [Electrosmith Daisy Seed](http
 
 The Hothouse's pots, switches, LEDs and audio connections are still on the same Daisy Seed pins, so code written for the Hothouse is expected to run unchanged: compile and flash any of the code in [the official Hothouse repository](https://github.com/clevelandmusicco/HothouseExamples), use the [Daisy Web Programmer](https://electro-smith.github.io/Programmer/) with the [pre-compiled binaries](https://github.com/clevelandmusicco/HothouseExamples/releases), or [write your own DSP code](https://github.com/clevelandmusicco/HothouseExamples/wiki/Creating-your-own-effects). The expression and MIDI connections are additions that firmware has to set up; none is provided here.
 
-This repository contains the open source hardware files: the KiCad projects, the BOM and CPL files for assembly at JLCPCB, and the enclosure drill template. Also included are suggestions for the various through-hole components and other hardware required.
+This repository contains the open source hardware files: the KiCad projects, the BOM and CPL files for assembly at JLCPCB, and the enclosure drill templates. Also included are suggestions for the various through-hole components and other hardware required.
 
 >[!NOTE]
 > No step-by-step tutorial for having the boards fabricated is provided. It's assumed that anyone interested in using these files is already familiar with the fabrication process at their provider of choice. The original Hothouse files were tested by Cleveland Music Co. with JLCPCB only. The main board as modified here has passed KiCad's rule checks but has not been fabricated or tested; see [kicad/README.md](kicad/README.md) for what was and was not checked.
@@ -52,7 +52,7 @@ See [kicad/README.md](kicad/README.md) for the conversion notes, the expression,
 
 ### fabrication Directory
 
-A BOM and CPL file in `.csv` and `.xls` formats is provided for assembly of the main board. You'll also find a DIY drill template in `.pdf` format for those wanting to drill their own 125B enclosures. Gerber files are not included; plot them from the KiCad projects as described under [Fabrication Outputs](kicad/README.md#fabrication-outputs).
+A BOM and CPL file in `.csv` and `.xls` formats is provided for assembly of the main board. You'll also find a DIY drill template in `.pdf` format for those wanting to drill their own 125B enclosures, and [`tayda-drill-template.md`](fabrication/tayda-drill-template.md), the hole list for Tayda's custom drill service with the holes for the three 3.5mm jacks. Gerber files are not included; plot them from the KiCad projects as described under [Fabrication Outputs](kicad/README.md#fabrication-outputs).
 
 ## Expression Pedal Input
 
@@ -66,13 +66,7 @@ The main PCB has a 3-pad header, `J4` (silkscreen `EXP`, pads `R` `T` `S`), at t
 
 With nothing plugged in the input reads 0, the same as heel down; there is no plug detection. Firmware reads the pedal on Daisy Seed D15 / ADC0.
 
-The jack is a panel-mount 3.5mm TRS socket (see the table below) on the right wall of the enclosure, the same wall as the Daisy Seed USB hole, wired to `J4` with three leads of about 70mm. `J4` is on the opposite edge of the board from the jack. Drill the hole:
-
-* Diameter 8.2mm
-* Centre 21.3mm below the centre line of the face, toward the footswitches (39.0mm from the centre of the USB hole)
-* Centre 20mm down from the face surface
-
-That is the middle of the 12mm gap between the lower edge of the main PCB and the switching daughterboard. The position is computed from the board files, not measured on a built pedal, and is not on the drill templates: check the gap on your own unit before drilling. The jack in the table below mounts from outside the enclosure: its flange stays outside and its nut goes on from the inside. Its body is 7.8mm in diameter and reaches 17.2mm behind the flange, terminals included. The datasheet does not give the thread length, so check that the nut engages through the wall of your enclosure.
+The jack is a panel-mount 3.5mm TRS socket (see the table below) in the lower hole on the right wall of the enclosure, the wall with the Daisy Seed USB cutout, wired to `J4` with three leads of about 70mm. `J4` is on the opposite edge of the board from the jack. See [Enclosure Jack Holes](#enclosure-jack-holes).
 
 ## MIDI Input
 
@@ -86,7 +80,7 @@ The main PCB has a second 3-pad header, `J5` (silkscreen `MIDI IN`, pads `R` `T`
 
 IC3 drives Daisy Seed D14 / `USART1_RX` (Seed pin 15). Firmware has to set up MIDI on that pin; none was changed.
 
-The jack is a panel-mount 3.5mm TRS socket wired to `J5` with three leads; pad 1, the square one, is `R`. A jack with a metal bushing ties the sleeve to the enclosure, and if the enclosure is grounded elsewhere, for example by the expression jack, C21 is bypassed. An insulated jack avoids that. No hole position has been worked out for this jack and it is not on the drill templates.
+The jack is a panel-mount 3.5mm TRS socket wired to `J5` with three leads of about 60mm; pad 1, the square one, is `R`. It goes in the upper hole on the right wall; see [Enclosure Jack Holes](#enclosure-jack-holes). A jack with a metal bushing ties the sleeve to the enclosure, and if the enclosure is grounded elsewhere, for example by the expression jack, C21 is bypassed. An insulated jack avoids that.
 
 ## MIDI Output
 
@@ -100,17 +94,33 @@ The main PCB has a third 3-pad header, `J6` (silkscreen `MIDI OUT`, pads `R` `T`
 
 Firmware has to set up MIDI on that pin; none was changed. D13 for TX and D14 for RX are the defaults of libDaisy's `MidiUartHandler`.
 
-The jack is a panel-mount 3.5mm TRS socket wired to `J6` with three leads; pad 1, the square one at the top, is `R`. Do not leave a TS (mono) plug in this jack: it shorts ring to sleeve through R23 alone, which is about 330mA from the Seed's 3.3V pin and 1.1W in a 0.1W resistor. No hole position has been worked out for this jack and it is not on the drill templates.
+The jack is a panel-mount 3.5mm TRS socket wired to `J6` with three leads of about 45mm; pad 1, the square one at the top, is `R`. It goes in the hole on the left wall; see [Enclosure Jack Holes](#enclosure-jack-holes). Do not leave a TS (mono) plug in this jack: it shorts ring to sleeve through R23 alone, which is about 330mA from the Seed's 3.3V pin and 1.1W in a 0.1W resistor.
 
 With a 10K expression pedal and MIDI devices on both jacks, the parts on the Seed's 3.3V pin draw about 3 to 4mA on average and about 12mA while a MIDI byte is being sent. The two LEDs add up to 3mA on the Seed's digital supply. See [3.3V Load](kicad/README.md#33v-load).
+
+## Enclosure Jack Holes
+
+The three 3.5mm jacks take three 8.2mm holes in the side walls of the enclosure: two in the right wall, the one with the Daisy Seed USB cutout, and one in the left wall. All three centres are 26mm below the face surface.
+
+| HOLE | JACK | POSITION ALONG THE WALL | TAYDA SIDE, X, Y |
+| :--- | :--- | :--- | :---: |
+| Right wall, upper | MIDI input, `J5` | On the centre line of the face | E, 8.5, 0 |
+| Right wall, lower | Expression pedal, `J4` | 20.5mm below the centre line of the face, toward the footswitches | E, 8.5, -20.5 |
+| Left wall | MIDI output, `J6` | 20.5mm below the centre line of the face, toward the footswitches | C, -8.5, -20.5 |
+
+The holes are the same, so the jacks can be swapped between them. This assignment puts the two inputs on the right and the output on the left, as the audio jacks are.
+
+The two lower holes are in the 12mm gap between the lower edge of the main PCB and the switching daughterboard. The upper hole is over the corner of the main PCB beside `SW_3`, where the jack lies above the switch lugs, between C17 and the Daisy Seed. The positions are computed from the board files and the part datasheets, not measured on a built pedal; the nearest part to any jack is 2.0mm from its nut. Check your own unit before drilling by hand. [`fabrication/tayda-drill-template.md`](fabrication/tayda-drill-template.md) has the complete hole list for Tayda's drill service and the [clearance check](fabrication/tayda-drill-template.md#clearance-check).
+
+The jack in the table below mounts from outside the enclosure: its flange stays outside and its nut goes on from the inside. Its body is 7.8mm in diameter and reaches 17.2mm behind the flange, terminals included, which is 15mm inside the 2.2mm wall of the Tayda enclosure. The datasheet does not give the thread length, so check that the nut engages through the wall of your enclosure.
 
 ## Resources
 
 * [HothouseExamples GitHub repo](https://github.com/clevelandmusicco/HothouseExamples) - The official Hothouse code examples repo with effects created in C++, Puredata/Plugdata, and Max.
 * [Cleveland Music Co. Hothouse DSP Pedal Kit](https://clevelandmusicco.com/hothouse-diy-digital-signal-processing-platform-kit/) - The retail kit made from the original Hothouse files.
 * [Cleveland Music Co. Hothouse Build Guide](https://github.com/clevelandmusicco/HothouseExamples/wiki/Cleveland-Music-Co.-Hothouse-DIY-Digital-Signal-Processing-Pedal-Kit-Build-Guide-(Stereo-Version)) - The build documentation for the retail kit.
-* [DIY 125B enclosure drill template](fabrication/hothouse-drill-template.pdf) - For those wanting to drill their own 125B enclosures. It assumes you assemble everything according to the build guide above for proper fit.
-* [Tayda 125B drill template](https://drill.taydakits.com/box-designs/new?public_key=Q2luT1FRTVZRM3Bab01YbXd3eituUT09Cg==) - Cleveland Music Co.'s template for custom-machined enclosures from Tayda. Highly-recommended if you don't have a drill press or some other way to accurately drill holes in the TOP and SIDES of an enclosure. (You'll need to sign up for an account.) It does not include the expression or MIDI jack holes.
+* [DIY 125B enclosure drill template](fabrication/hothouse-drill-template.pdf) - For those wanting to drill their own 125B enclosures. It assumes you assemble everything according to the build guide above for proper fit. It does not include the three 3.5mm jack holes; measure them out from [Enclosure Jack Holes](#enclosure-jack-holes).
+* [Tayda 125B drill template](https://drill.taydakits.com/box-designs/new?public_key=Q2luT1FRTVZRM3Bab01YbXd3eituUT09Cg==) - Cleveland Music Co.'s template for custom-machined enclosures from Tayda. Highly-recommended if you don't have a drill press or some other way to accurately drill holes in the TOP and SIDES of an enclosure. (You'll need to sign up for an account.) It does not include the three 3.5mm jack holes; [`fabrication/tayda-drill-template.md`](fabrication/tayda-drill-template.md) lists them and how to add them to it.
 
 ## Bill Of Materials
 
@@ -136,7 +146,7 @@ Budget-friendly through-hole components to complete the build and some sourcing 
 | 2 | [Mouser PN: 568-NRJ6HM1](https://www.mouser.com/ProductDetail/568-NRJ6HM1)| Neutrik NRJ6HM-1 1/4" Stereo Audio Connector | [Tayda SKU: A-6446](https://www.taydaelectronics.com/6-35mm-1-4-stereo-insulated-switched-cylindrical-socket-jack-pcb-pins.html) also works in a pinch; but the Neutrik part is recommended |
 | 2 | [Mouser PN: 568-NRJ6HM1](https://www.mouser.com/ProductDetail/568-NRJ-NUT-MN)| Neutrik NRJ-NUT-MN Mounting Nut for NRJ6HM-1 | |
 | 1 | [Mouser PN: 667-EEU-FR1E101B](https://www.mouser.com/ProductDetail/667-EEU-FR1E101B)| Panasonic EEU-FR1E101B Aluminum Electrolytic Capacitors - Radial Leaded 25VDC 100uF 6.3x11.2mm LS 5.0mm | Use whatever low-ESR capacitor you prefer |
-| 3 | [Tayda SKU: A-7601](https://www.taydaelectronics.com/3-5-mm-low-profile-stereo-audio-jack-1.html) | PJ-392A-1 3.5mm 3 Poles Audio Socket Panel Mount | Expression pedal input, MIDI input and MIDI output. Plastic body, M8 thread, 8.2mm hole. Wire tip to `T`, ring to `R` and sleeve to `S` of `J4`, `J5` and `J6`; the expression leads are about 70mm |
+| 3 | [Tayda SKU: A-7601](https://www.taydaelectronics.com/3-5-mm-low-profile-stereo-audio-jack-1.html) | PJ-392A-1 3.5mm 3 Poles Audio Socket Panel Mount | Expression pedal input, MIDI input and MIDI output. Plastic body, M8 thread, 8.2mm hole. Wire tip to `T`, ring to `R` and sleeve to `S` of `J4`, `J5` and `J6`; the leads are about 70mm, 60mm and 45mm |
 | 3 | [Tayda SKU: A-5774](https://www.taydaelectronics.com/3-pin-2-54-mm-single-row-pin-header-strip.html) | 3 Pin 2.54mm Single Row Pin Header Strip | For `J4`, `J5` and `J6` |
 | 9 | [Tayda SKU: A-3482](https://www.taydaelectronics.com/premium-jumper-wires-awg24-female-female-200mm-pack-of-40.html) | Female Dupont jumper lead, 2.54mm | Three per jack. Sold as a pack of 40 female-to-female 200mm leads, so one pack is enough. Cut one end off, solder it to the jack and plug the female end onto the header |
 
@@ -159,6 +169,7 @@ Changes made to the original, by Jim Battin:
 * **KiCad.** The three Eagle projects were converted to KiCad 10. The differences from the Eagle design are listed in [kicad/README.md](kicad/README.md#differences-from-the-eagle-design).
 * **Main PCB.** An [expression pedal input](#expression-pedal-input), a [MIDI input](#midi-input) and a [MIDI output](#midi-output) were added, with their headers `J4`, `J5` and `J6`.
 * **Assembly files.** `BOM.csv`, `CPL.csv` and their `.xls` copies gained the parts for those three additions.
+* **Drill template.** [`fabrication/tayda-drill-template.md`](fabrication/tayda-drill-template.md) is new. It lists the holes of Cleveland Music Co.'s Tayda template and adds three for the 3.5mm jacks.
 * **Documentation.** This README was edited for the changes above, and [kicad/README.md](kicad/README.md) and the `overlay` directory are new.
 
 If you share or build on BurningBungalow, the license asks you to credit both BurningBungalow by Jim Battin and the original Hothouse by Cleveland Music Co., link to the license, say what you changed, and distribute your version under the same license.
