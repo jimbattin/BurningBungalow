@@ -766,8 +766,8 @@
 				)
 			)
 			(pin passive line
-				(at 2.54 2.54 180)
-				(length 2.54)
+				(at 10.16 2.54 180)
+				(length 10.16)
 				(name "GND"
 					(effects
 						(font
@@ -778,14 +778,14 @@
 				(number "GND"
 					(effects
 						(font
-							(size 0 0)
+							(size 1.27 1.27)
 						)
 					)
 				)
 			)
 			(pin passive line
-				(at 2.54 5.08 180)
-				(length 2.54)
+				(at 10.16 5.08 180)
+				(length 10.16)
 				(name "GNDBREAK"
 					(effects
 						(font
@@ -796,14 +796,14 @@
 				(number "GNDBREAK"
 					(effects
 						(font
-							(size 0 0)
+							(size 1.27 1.27)
 						)
 					)
 				)
 			)
 			(pin passive line
-				(at 2.54 7.62 180)
-				(length 2.54)
+				(at 10.16 7.62 180)
+				(length 10.16)
 				(name "PWR"
 					(effects
 						(font
@@ -814,7 +814,7 @@
 				(number "PWR"
 					(effects
 						(font
-							(size 0 0)
+							(size 1.27 1.27)
 						)
 					)
 				)
@@ -1344,9 +1344,9 @@
 					(type none)
 				)
 			)
-			(pin passive inverted
-				(at 25.4 10.16 0)
-				(length 0)
+			(pin passive line
+				(at 30.48 10.16 180)
+				(length 5.08)
 				(name "R"
 					(effects
 						(font
@@ -1357,14 +1357,14 @@
 				(number "R"
 					(effects
 						(font
-							(size 1.524 1.524)
+							(size 1.27 1.27)
 						)
 					)
 				)
 			)
-			(pin passive inverted
-				(at 25.4 7.62 0)
-				(length 0)
+			(pin passive line
+				(at 30.48 7.62 180)
+				(length 5.08)
 				(name "RN"
 					(effects
 						(font
@@ -1375,14 +1375,14 @@
 				(number "RN"
 					(effects
 						(font
-							(size 1.524 1.524)
+							(size 1.27 1.27)
 						)
 					)
 				)
 			)
-			(pin passive inverted
-				(at 25.4 12.7 0)
-				(length 0)
+			(pin passive line
+				(at 30.48 12.7 180)
+				(length 5.08)
 				(name "S"
 					(effects
 						(font
@@ -1393,14 +1393,14 @@
 				(number "S"
 					(effects
 						(font
-							(size 1.524 1.524)
+							(size 1.27 1.27)
 						)
 					)
 				)
 			)
-			(pin passive inverted
-				(at 25.4 5.08 0)
-				(length 0)
+			(pin passive line
+				(at 30.48 5.08 180)
+				(length 5.08)
 				(name "T"
 					(effects
 						(font
@@ -1411,14 +1411,14 @@
 				(number "T"
 					(effects
 						(font
-							(size 1.524 1.524)
+							(size 1.27 1.27)
 						)
 					)
 				)
 			)
-			(pin passive inverted
-				(at 25.4 2.54 0)
-				(length 0)
+			(pin passive line
+				(at 30.48 2.54 180)
+				(length 5.08)
 				(name "TN"
 					(effects
 						(font
@@ -1429,7 +1429,7 @@
 				(number "TN"
 					(effects
 						(font
-							(size 1.524 1.524)
+							(size 1.27 1.27)
 						)
 					)
 				)

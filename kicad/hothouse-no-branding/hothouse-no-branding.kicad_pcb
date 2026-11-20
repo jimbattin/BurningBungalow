@@ -913,7 +913,7 @@
 				)
 			)
 		)
-		(property "Value" "16MM.1"
+		(property "Value" "B10K"
 			(at -0.254 -1.651 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -2882,7 +2882,7 @@
 				)
 			)
 		)
-		(property "Value" "16MM.1"
+		(property "Value" "B10K"
 			(at -0.254 -1.651 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -6400,7 +6400,7 @@
 				)
 			)
 		)
-		(property "Value" "0631"
+		(property "Value" "100uF"
 			(at -0.2 2.016 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8861,7 +8861,7 @@
 				)
 			)
 		)
-		(property "Value" "16MM.1"
+		(property "Value" "B10K"
 			(at -0.254 -1.651 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -11454,7 +11454,7 @@
 				)
 			)
 		)
-		(property "Value" "16MM.1"
+		(property "Value" "B10K"
 			(at -0.254 -1.651 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -13546,7 +13546,7 @@
 				)
 			)
 		)
-		(property "Value" "16MM.1"
+		(property "Value" "B10K"
 			(at -0.254 -1.651 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -17328,7 +17328,7 @@
 				)
 			)
 		)
-		(property "Value" "16MM.1"
+		(property "Value" "B10K"
 			(at -0.254 -1.651 0)
 			(unlocked yes)
 			(layer "F.SilkS")

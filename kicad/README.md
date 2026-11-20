@@ -3,6 +3,7 @@
 KiCad 10 versions of the three BurningBungalow boards. They were converted from the Eagle 9.6.2 files of the [Hothouse](https://github.com/clevelandmusicco/open-source-pedals/tree/d128145407931f273000ef2ec0bb7d3c7c7a1ada/hothouse/eagle) by Cleveland Music Co., which BurningBungalow is forked from, and the main board then gained an expression pedal input, a MIDI input and a MIDI output that the Eagle files do not have. The projects and their files keep the original `hothouse-` names. See [Credits And License](../README.md#credits-and-license).
 
 * [Projects](#projects)
+* [Schematics](#schematics)
 * [Expression Pedal Input](#expression-pedal-input)
 * [MIDI Input](#midi-input)
 * [MIDI Output](#midi-output)
@@ -29,7 +30,7 @@ Each directory holds:
 | `<name>.kicad_sch` | Schematic |
 | `<name>.kicad_pcb` | Board |
 | `<name>.pdf` | Schematic plot |
-| `<name>-eagle-import.kicad_sym`, `sym-lib-table` | Symbols imported from the Eagle library |
+| `<name>-eagle-import.kicad_sym`, `sym-lib-table` | Symbols imported from the Eagle library, with the changes listed under [Differences From The Eagle Design](#differences-from-the-eagle-design) |
 | `<name>.pretty`, `fp-lib-table` | Footprints imported from the Eagle library |
 
 Open the `.kicad_pro` file in KiCad 10. The libraries are project-local, so nothing has to be installed. The main board also uses seven stock KiCad library items: `Connector_Generic:Conn_01x03` and `Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical` for `J4`, `J5` and `J6`, `Isolator:TLP2361` and `Package_SO:SO-5-6_4.55x3.7mm_P1.27mm` for IC3, `Device:D` and `Diode_SMD:D_SOD-323` for D2, and `power:PWR_FLAG`.
@@ -38,13 +39,35 @@ Open the `.kicad_pro` file in KiCad 10. The libraries are project-local, so noth
 
 _The Main PCB with the expression input at the lower right, the MIDI input to the left of `SW_1` and the MIDI output to the left of `SW_2`_
 
+## Schematics
+
+Each schematic is a single sheet, A3 for the main board and A4 for the two daughterboards, with a plot in `<name>.pdf`.
+
+<img alt="Main PCB schematic" src="doc/main-schematic.png" width="900" />
+
+_The main board schematic. [`hothouse-no-branding.pdf`](hothouse-no-branding/hothouse-no-branding.pdf) is the readable copy_
+
+How the sheets are drawn:
+
+* **Blocks.** Each function is in a dashed box with a title and a short note. On the main board these are the I/O connector and supplies, the input buffers, the output filters and buffers, the Daisy Seed and pots, the toggles, the footswitch and LED connector, and the expression, MIDI input and MIDI output circuits.
+* **Labels.** An arrow-shaped label joins a net to another block, and its shape shows whether the block drives the net or receives it. A rectangular label only names a net that is already wired, so that the schematic, the board and this document use the same net names.
+* **Supplies.** `+9V`, `VA`, `+5V`, `3V3_A` and `GND` are supply symbols.
+* **Decoupling capacitors.** C14 is drawn at the Seed's `V_IN` pin and C15 at IC1's supply pins, which is where they sit on the board. C13, C16, C17 and C18 are drawn at the regulator, also as on the board.
+* **Notes on the daughterboards.** The I/O sheet states the DC jack polarity (centre-negative) and what the input jack's switch contacts do. The switching sheet states where the LED series resistors are.
+
+To plot a sheet again after an edit:
+
+```
+kicad-cli sch export pdf -o <name>.pdf <name>.kicad_sch
+```
+
 ## Expression Pedal Input
 
 A 3.5mm TRS jack on the enclosure wall is wired to a new 3-pad header, `J4`, on the main PCB. The pedal's wiper is read by the Daisy Seed on D15 / ADC0 (Seed pin 22), which was unused.
 
 ### Circuit
 
-<img alt="Expression input schematic" src="doc/exp-schematic.png" width="560" />
+<img alt="Expression input schematic" src="doc/exp-schematic.png" width="474" />
 
 | REF | VALUE | BETWEEN | PURPOSE |
 | :---: | :---: | :--- | :--- |
@@ -56,7 +79,7 @@ A 3.5mm TRS jack on the enclosure wall is wired to a new 3-pad header, `J4`, on 
 
 `EXP_ADC` connects to Seed pin 22, shown here with the no-connect flags on the pins that remain unused:
 
-<img alt="Daisy Seed symbol with EXP_ADC on pin 22" src="doc/exp-seed-pin.png" width="480" />
+<img alt="Daisy Seed symbol with EXP_ADC on pin 22" src="doc/exp-seed-pin.png" width="534" />
 
 There are no ESD protection diodes on the input.
 
@@ -384,12 +407,18 @@ The conversion keeps the netlist, copper, holes and outline of the Eagle boards.
 * **Symbol fields.** Fields such as `MANUFACTURER_PART_NUMBER` and `PROD_ID` are copied from the symbols to the footprints as hidden fields, so the board and schematic agree.
 * **Mechanical footprints.** The OSHW logo (`U$1`) and, on the main board, the 125B drill outline (`U$2`) have no schematic symbol. They are marked board-only and excluded from the BOM and position files.
 * **Schematic rule check.** No-connect flags are on the unused pins (12 Daisy Seed pins on the main board, 2 switch contacts on the I/O output jack). Supply rails with no driving pin have a `PWR_FLAG`. Some imported pin types were corrected: the regulator's `IN` and `OUT` were typed the wrong way round, supply pins on the Seed, op-amp and regulator are now power inputs, the Seed's `+3V3_A` pin is a power output, and the diode, DC jack and the switching board's ground pad are passive. None of this changes a net.
+* **Schematic drawing.** The imported schematics had labels and part text on top of each other and an empty title block, and were redrawn. No net, pin connection, reference, footprint or part field changed. Apart from the layout, these things did:
+  * **IC1.** Drawn as four op-amp units and a supply unit in place of one 14-pin box. Pin numbers, names and types are the same.
+  * **`3V3_A`.** A supply symbol, added to `hothouse-no-branding-eagle-import.kicad_sym`, in place of labels.
+  * **Pot and C17 values.** POT1 to POT6 are `B10K` and C17 is `100uF`. They carried the Eagle device names `16MM.1` and `0631` before. The value fields on the board changed to match.
+  * **I/O board jacks.** The pins of the DC jack and audio jack symbols are longer and show their names. The DC jack's were hidden and the audio jack's were printed over its wires.
+  * **Page size.** The main sheet is A3; it was a custom 415 x 215mm page.
 
 **Main board**
 
 * **Dimensions.** The five Eagle `Measures` dimensions are on `User.Comments`.
 * **Pot and switch names.** Each of these parts has a name on the top and a mirrored name on the bottom. The importer put the mirrored one on the front; it is restored so the front reads as in the Eagle top silkscreen and the mirrored copy stays on the back.
-* **Value text.** The pots and C17 have no value in the Eagle board. Their value text is hidden so that the schematic value does not print on the silkscreen.
+* **Value text.** The pots and C17 have no value in the Eagle board. Their value text is hidden on the board so that the schematic values, `B10K` and `100uF`, do not print on the silkscreen.
 * **Regulator tab.** IC2 is a SOT-89. Its tab pad, unconnected in Eagle, is numbered `2` so that it carries ground like the centre lead it is part of, and a short track inside the pad copper joins the two pads. No copper outside the pads changed.
 
 **I/O and switching boards**
@@ -416,6 +445,7 @@ The `PWR` hole is 0.03mm larger because the original round hole sat 0.03mm off t
 * **Expression input.** The netlist after the change differs from the one before only by the new parts and nets, and by `3V3_A` and `GND` gaining the new connections.
 * **MIDI input.** The netlist after the change differs from the one before only by the six new parts and five new nets, by `3V3_A` and `GND` gaining the new connections, and by Seed pin 15 joining `MIDI_RX`.
 * **MIDI output.** The netlist after the change differs from the one before only by the three new parts and three new nets, by `3V3_A` and `GND` gaining the new connections, and by Seed pin 14 joining `MIDI_TX`.
+* **Schematic redraw.** For each board the netlist exported after the redraw was compared with the one exported before it. The nets, the pins on each net, the pin names and types, the footprints and the part fields are identical. The only difference is the value of POT1 to POT6 and C17. The rule checks give the same results as before.
 
 ## Fabrication Outputs
 
@@ -466,4 +496,4 @@ kicad-cli pcb drc --schematic-parity --severity-all <name>.kicad_pcb
 * **MIDI output noise.** `MIDI_TX` runs next to the Seed's audio input pads and the loop current is switched on `3V3_A`. Neither effect was estimated or measured. See [Layout Near Audio](#layout-near-audio) and [3.3V Load](#33v-load).
 * **`J6` clearances.** The distances to C17 and to the `SW_2` toggle body are tight, and the toggle body width is assumed. See [PCB](#pcb-2).
 * **Gerber differences.** The main board gerbers now come from KiCad, so silkscreen fonts differ slightly from the Eagle output. Hole positions were compared numerically. Silkscreen, top paste, top solder mask and outline were compared by eye. The copper layers were not compared gerber to gerber; they rest on the import, the netlist comparison and the connectivity check.
-* **Editor check.** The projects were built and checked with KiCad's command-line tools and scripts. Open them in the KiCad editors once before ordering boards.
+* **Editor check.** The projects, including the redrawn schematics, were built and checked with KiCad's command-line tools and scripts. Open them in the KiCad editors once before ordering boards.

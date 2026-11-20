@@ -4,6 +4,14 @@
 	(generator_version "10.0")
 	(uuid "71f2e56d-3b46-41f0-afad-ad39bd09ebd9")
 	(paper "A4")
+	(title_block
+		(title "BurningBungalow - Switching & LED Board")
+		(date "2026-11-19")
+		(comment 1 "Board files: hothouse-switching-no-branding (KiCad 10)")
+		(comment 2 "License: CC BY-SA 4.0")
+		(comment 3 "Adapted from the Hothouse DSP Pedal by Cleveland Music Co.")
+		(comment 4 "BurningBungalow, by Jim Battin")
+	)
 	(lib_symbols
 		(symbol "hothouse-switching-no-branding-eagle-import:CONN_06SILK_FEMALE_PTH"
 			(exclude_from_sim no)
@@ -1181,261 +1189,319 @@
 			(embedded_fonts no)
 		)
 	)
-	(wire
-		(pts
-			(xy 116.84 93.98) (xy 119.38 93.98)
-		)
+	(rectangle
+		(start 13.97 13.97)
+		(end 283.21 132.08)
 		(stroke
-			(width 0.1524)
-			(type solid)
+			(width 0.2)
+			(type dash)
 		)
-		(uuid "04b1ac69-c275-4100-bb0b-fbc162608cb9")
+		(fill
+			(type none)
+		)
+		(uuid "8306c1a9-da61-44a1-9d1a-95f04b938573")
 	)
-	(wire
-		(pts
-			(xy 116.84 86.36) (xy 119.38 86.36)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "08a01677-3aa6-49e6-89a0-04a1eb08cebd")
-	)
-	(wire
-		(pts
-			(xy 116.84 88.9) (xy 119.38 88.9)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "239d3e9d-026c-437a-a4fc-2cc99663ee41")
-	)
-	(wire
-		(pts
-			(xy 106.68 127) (xy 106.68 129.54)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "2450718c-8c3e-4ffb-80c9-3fcc06bee489")
-	)
-	(wire
-		(pts
-			(xy 139.7 127) (xy 139.7 129.54)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "2f7f190e-1af8-47aa-89c8-a31d901170c6")
-	)
-	(wire
-		(pts
-			(xy 116.84 81.28) (xy 119.38 81.28)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "305be98d-9e25-42ab-8efc-fcce6575a2c9")
-	)
-	(wire
-		(pts
-			(xy 119.38 93.98) (xy 119.38 96.52)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "681ee130-03cd-4691-8c33-f1c1d6dd1c38")
-	)
-	(wire
-		(pts
-			(xy 139.7 116.84) (xy 139.7 111.76)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "855b840d-2024-46bd-9529-90d8886ac258")
-	)
-	(wire
-		(pts
-			(xy 116.84 83.82) (xy 119.38 83.82)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "8671e714-15c7-44c9-afb8-bc54ef5e8be2")
-	)
-	(wire
-		(pts
-			(xy 170.18 124.46) (xy 170.18 129.54)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "8e520a17-1060-4a62-9b05-50635e0c637d")
-	)
-	(wire
-		(pts
-			(xy 208.28 99.06) (xy 218.44 99.06)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "93c3b8f8-5ebc-4921-9a8b-192e0d965497")
-	)
-	(wire
-		(pts
-			(xy 180.34 116.84) (xy 180.34 111.76)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "aaa591d9-d7a5-41f6-8296-cda39bbf5d3c")
-	)
-	(wire
-		(pts
-			(xy 119.38 81.28) (xy 119.38 78.74)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "d2713c38-c458-4846-b39a-3cc1558abb1f")
-	)
-	(wire
-		(pts
-			(xy 106.68 116.84) (xy 106.68 111.76)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "da72ea48-3607-4c6f-9ac2-70eb09f9a6bf")
-	)
-	(wire
-		(pts
-			(xy 180.34 124.46) (xy 180.34 129.54)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "de987d7b-398c-4c9f-bfc7-2550d7ec41d1")
-	)
-	(wire
-		(pts
-			(xy 170.18 116.84) (xy 170.18 111.76)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "f54375dd-cf27-4676-b2f2-04f47c09358c")
-	)
-	(wire
-		(pts
-			(xy 116.84 91.44) (xy 119.38 91.44)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "f5457463-da88-41f1-bc90-d1e125a91455")
-	)
-	(global_label "LED_2"
-		(shape bidirectional)
-		(at 180.34 111.76 0)
-		(fields_autoplaced yes)
+	(text "FOOTSWITCHES AND LEDS"
+		(exclude_from_sim no)
+		(at 15.97 15.97 0)
 		(effects
 			(font
-				(size 1.2446 1.2446)
+				(size 2 2)
+				(bold yes)
 			)
-			(justify left)
+			(justify left top)
 		)
-		(uuid "030801e8-db8a-4a33-821b-84eb4f33c3ef")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 189.866 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "07d27133-47db-4641-acf1-fb3598b38c00")
 	)
-	(global_label "FSW_1"
-		(shape bidirectional)
-		(at 119.38 86.36 0)
-		(fields_autoplaced yes)
+	(text "J1: 6-way ribbon to J3 on the Main PCB, pin 1 to pin 1.\nLED1, LED2: 3mm LEDs. Their 1K series resistors (R17, R18) are on the Main PCB.\nSW_1, SW_2: momentary footswitches, normally open. Pressing one shorts FSW_1 or FSW_2 to ground.\nU$5: spare solder pad on PIN_1 (Daisy Seed pin 1).  GND2: ground solder pad."
+		(exclude_from_sim no)
+		(at 17.272 109.22 0)
 		(effects
 			(font
-				(size 1.2446 1.2446)
+				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify left top)
 		)
-		(uuid "0ab3445a-21fc-468e-b509-e3d675f8d725")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 129.2023 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "cc40d676-f935-4ccf-afcd-983bcff6fe11")
 	)
-	(global_label "LED_2"
-		(shape bidirectional)
-		(at 119.38 88.9 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.2446 1.2446)
-			)
-			(justify left)
+	(junction
+		(at 137.16 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1d165792-3fb6-40e7-a4c7-df7205da6d8a")
+	)
+	(junction
+		(at 167.64 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "730d18bf-0d78-4905-af13-45903a2df3d0")
+	)
+	(junction
+		(at 76.2 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b9ee44b0-7a9b-4878-a330-dd2150e0e7bf")
+	)
+	(junction
+		(at 60.96 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c190d51c-5506-445b-b52d-43f3bd2c075e")
+	)
+	(junction
+		(at 106.68 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c26db3eb-7f39-49b0-b151-6ea30434600d")
+	)
+	(junction
+		(at 121.92 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fb5fc1a4-c41c-4be3-a10c-e62270451996")
+	)
+	(wire
+		(pts
+			(xy 40.64 45.72) (xy 106.68 45.72)
 		)
-		(uuid "2bbae76b-87f8-439c-9426-791b295ece97")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 128.906 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
+		(uuid "1efa8b4c-9c6d-4478-8391-87f95401e5de")
+	)
+	(wire
+		(pts
+			(xy 76.2 48.26) (xy 76.2 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b03f143-309b-4c4d-89a3-f4557115b821")
+	)
+	(wire
+		(pts
+			(xy 45.72 91.44) (xy 60.96 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "546bc5eb-ddc9-48d5-8233-3a7e31665802")
+	)
+	(wire
+		(pts
+			(xy 106.68 45.72) (xy 106.68 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5867044e-5e6e-46a6-b744-3a2e4924d446")
+	)
+	(wire
+		(pts
+			(xy 137.16 43.18) (xy 137.16 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c47df83-a7cb-4680-b088-b3e12ad984e3")
+	)
+	(wire
+		(pts
+			(xy 60.96 91.44) (xy 76.2 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a24a6eb-f39a-499b-8cea-115b4c81804e")
+	)
+	(wire
+		(pts
+			(xy 198.12 38.1) (xy 198.12 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a3db2d3-834b-4ae9-ab11-178c280a2c78")
+	)
+	(wire
+		(pts
+			(xy 167.64 40.64) (xy 167.64 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b3f7bc7-06d4-4e73-8d28-ce113eea1b6e")
+	)
+	(wire
+		(pts
+			(xy 40.64 50.8) (xy 45.72 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "969f2f0d-0e13-4e64-9546-51b48063ff32")
+	)
+	(wire
+		(pts
+			(xy 137.16 91.44) (xy 167.64 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98a5ec53-c112-401b-862b-207dcca93aeb")
+	)
+	(wire
+		(pts
+			(xy 106.68 73.66) (xy 106.68 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ca240e1-d929-4e09-8dbf-48a1c9ef9a34")
+	)
+	(wire
+		(pts
+			(xy 106.68 91.44) (xy 121.92 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1c54cac-a850-411d-9bfa-ea4f26a25800")
+	)
+	(wire
+		(pts
+			(xy 167.64 91.44) (xy 228.6 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac181e14-2adb-42e8-aa3c-5827a0e12822")
+	)
+	(wire
+		(pts
+			(xy 40.64 43.18) (xy 137.16 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afb150c5-31cd-49a3-9549-a2dc633af7e5")
+	)
+	(wire
+		(pts
+			(xy 40.64 48.26) (xy 76.2 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6cc68ff-be33-49e1-a794-7567e60c5c73")
+	)
+	(wire
+		(pts
+			(xy 40.64 38.1) (xy 198.12 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6167966-3f5e-48c3-a61e-ca3b732ccb29")
+	)
+	(wire
+		(pts
+			(xy 121.92 91.44) (xy 137.16 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc11af59-7f25-4aa2-8c58-b3d7e6774bbd")
+	)
+	(wire
+		(pts
+			(xy 45.72 50.8) (xy 45.72 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d07034c3-4902-4ca2-b08f-98317d5824e7")
+	)
+	(wire
+		(pts
+			(xy 40.64 40.64) (xy 167.64 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d30163be-c4bc-4fe7-9682-7c1ff0687dc8")
+	)
+	(wire
+		(pts
+			(xy 76.2 91.44) (xy 106.68 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc339373-c8db-4f06-9570-9fc6a34cbb80")
+	)
+	(wire
+		(pts
+			(xy 137.16 76.2) (xy 137.16 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd38b84e-5fe9-4fd2-88e1-7e86e2d5858e")
+	)
+	(wire
+		(pts
+			(xy 76.2 73.66) (xy 76.2 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e976fab9-06bf-4398-a9ec-d345b231506b")
+	)
+	(wire
+		(pts
+			(xy 167.64 76.2) (xy 167.64 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fab74227-081b-459c-afe5-4a8a3af47e92")
 	)
 	(global_label "LED_1"
-		(shape bidirectional)
-		(at 119.38 91.44 0)
-		(fields_autoplaced yes)
+		(shape passive)
+		(at 76.2 58.42 0)
 		(effects
 			(font
-				(size 1.2446 1.2446)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "2e77e844-f61a-455d-a53c-0bb44a72b169")
+		(uuid "12cdd4f2-4639-457c-a2cf-3b21d9d347f8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 128.906 91.44 0)
+			(at 76.2 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1444,70 +1510,21 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "FSW_2"
-		(shape bidirectional)
-		(at 139.7 111.76 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.2446 1.2446)
-			)
-			(justify left)
-		)
-		(uuid "4850710e-a714-47a6-83b8-cf7b71d0b37f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 149.5223 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 116.84 93.98 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.016 1.016)
-			)
-			(justify right)
-		)
-		(uuid "6bdf69d9-f86b-46fe-849e-13544eeb9c3a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 110.4667 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
 	(global_label "FSW_1"
-		(shape bidirectional)
-		(at 106.68 111.76 0)
-		(fields_autoplaced yes)
+		(shape passive)
+		(at 137.16 58.42 0)
 		(effects
 			(font
-				(size 1.2446 1.2446)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "8ce3f3ef-1da7-49f6-8e9e-6e9e9710ada7")
+		(uuid "5439f2c1-76e8-4710-88e8-fb23a03ede8a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 116.5023 111.76 0)
+			(at 137.16 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1520,42 +1537,17 @@
 		)
 	)
 	(global_label "PIN_1"
-		(shape bidirectional)
-		(at 119.38 81.28 0)
-		(fields_autoplaced yes)
+		(shape passive)
+		(at 198.12 58.42 0)
 		(effects
 			(font
-				(size 1.2446 1.2446)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "961ed537-edb2-44d0-a475-1edacf3df093")
+		(uuid "569a790e-7668-4cab-86be-58bbdf99573a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 128.669 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "LED_1"
-		(shape bidirectional)
-		(at 170.18 111.76 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.2446 1.2446)
-			)
-			(justify left)
-		)
-		(uuid "9a24305e-06f7-409e-91d7-78ce5ff0eefc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 179.706 111.76 0)
+			(at 198.12 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1568,18 +1560,40 @@
 		)
 	)
 	(global_label "FSW_2"
-		(shape bidirectional)
-		(at 119.38 83.82 0)
-		(fields_autoplaced yes)
+		(shape passive)
+		(at 167.64 58.42 0)
 		(effects
 			(font
-				(size 1.2446 1.2446)
+				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "ac2e6d2b-1194-40fd-b4b9-6f04bd7e277e")
+		(uuid "6529bfa7-31c8-47bc-b6ba-faf81abb383e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 129.2023 83.82 0)
+			(at 167.64 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "LED_2"
+		(shape passive)
+		(at 106.68 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e78616b8-a79c-4b0c-af0b-90de8c19d3e7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 106.68 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1593,7 +1607,7 @@
 	)
 	(symbol
 		(lib_id "hothouse-switching-no-branding-eagle-import:GND_PADROUND")
-		(at 119.38 99.06 0)
+		(at 228.6 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1603,29 +1617,29 @@
 		(dnp no)
 		(uuid "127c1b51-d85f-4364-a397-06ae09b73fd7")
 		(property "Reference" "GND2"
-			(at 119.38 99.06 0)
-			(hide yes)
+			(at 231.2 93.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "GND_PADROUND"
-			(at 117.475 102.235 0)
+			(at 231.2 95.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.778 1.5113)
+					(size 1.27 1.27)
 				)
-				(justify left bottom)
+				(justify left)
 			)
 		)
 		(property "Footprint" "hothouse-switching-no-branding:ROUND"
-			(at 119.38 99.06 0)
+			(at 228.6 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1636,7 +1650,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 119.38 99.06 0)
+			(at 228.6 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1647,7 +1661,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 119.38 99.06 0)
+			(at 228.6 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1662,7 +1676,7 @@
 		)
 		(instances
 			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
+				(path "/71f2e56d-3b46-41f0-afad-ad39bd09ebd9"
 					(reference "GND2")
 					(unit 1)
 				)
@@ -1671,7 +1685,7 @@
 	)
 	(symbol
 		(lib_id "hothouse-switching-no-branding-eagle-import:LED3MM")
-		(at 180.34 121.92 90)
+		(at 106.68 71.12 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1681,29 +1695,29 @@
 		(dnp no)
 		(uuid "3ce25855-e920-4642-9eba-a433f3fa887d")
 		(property "Reference" "LED2"
-			(at 183.896 123.952 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.778 1.5113)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "LED3MM"
-			(at 180.34 121.92 0)
-			(hide yes)
+			(at 110.28 68.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED3MM"
+			(at 110.28 70.32 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "hothouse-switching-no-branding:LED3MM"
-			(at 180.34 121.92 0)
+			(at 106.68 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1714,7 +1728,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 180.34 121.92 0)
+			(at 106.68 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1725,7 +1739,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 180.34 121.92 0)
+			(at 106.68 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1743,7 +1757,7 @@
 		)
 		(instances
 			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
+				(path "/71f2e56d-3b46-41f0-afad-ad39bd09ebd9"
 					(reference "LED2")
 					(unit 1)
 				)
@@ -1752,7 +1766,7 @@
 	)
 	(symbol
 		(lib_id "hothouse-switching-no-branding-eagle-import:GND")
-		(at 139.7 132.08 0)
+		(at 60.96 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1760,9 +1774,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4915c67b-e243-48db-91dc-6d6ed0523c2d")
-		(property "Reference" "#GND5"
-			(at 139.7 132.08 0)
+		(uuid "41adc152-a124-4682-b680-e6a9609b8655")
+		(property "Reference" "#GND1"
+			(at 60.96 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1773,18 +1787,17 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 137.795 135.255 0)
+			(at 60.96 96.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.778 1.5113)
+					(size 1.27 1.27)
 				)
-				(justify left bottom)
 			)
 		)
 		(property "Footprint" ""
-			(at 139.7 132.08 0)
+			(at 60.96 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1795,7 +1808,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 139.7 132.08 0)
+			(at 60.96 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1806,7 +1819,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 139.7 132.08 0)
+			(at 60.96 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1817,89 +1830,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9a6793d3-d268-41bb-8c47-4c6d5378af12")
+			(uuid "5bffc425-3a40-44ee-a94f-6f29ce6f5eed")
 		)
 		(instances
 			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
-					(reference "#GND5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 218.44 99.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4ad0740b-9492-4107-bf0e-b6b4a2dae3df")
-		(property "Reference" "#FLG01"
-			(at 218.44 97.155 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 218.44 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 218.44 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 218.44 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 218.44 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9425d91a-83a0-4444-83c7-bf54beb9a586")
-		)
-		(instances
-			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
-					(reference "#FLG01")
+				(path "/71f2e56d-3b46-41f0-afad-ad39bd09ebd9"
+					(reference "#GND1")
 					(unit 1)
 				)
 			)
@@ -1907,7 +1843,7 @@
 	)
 	(symbol
 		(lib_id "hothouse-switching-no-branding-eagle-import:LED3MM")
-		(at 170.18 121.92 90)
+		(at 76.2 71.12 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1917,29 +1853,29 @@
 		(dnp no)
 		(uuid "6288f8f2-91ae-4ce6-9162-144e90244f46")
 		(property "Reference" "LED1"
-			(at 173.736 123.952 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.778 1.5113)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "LED3MM"
-			(at 170.18 121.92 0)
-			(hide yes)
+			(at 79.8 68.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED3MM"
+			(at 79.8 70.32 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "hothouse-switching-no-branding:LED3MM"
-			(at 170.18 121.92 0)
+			(at 76.2 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1950,7 +1886,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 121.92 0)
+			(at 76.2 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1961,7 +1897,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 170.18 121.92 0)
+			(at 76.2 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1979,7 +1915,7 @@
 		)
 		(instances
 			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
+				(path "/71f2e56d-3b46-41f0-afad-ad39bd09ebd9"
 					(reference "LED1")
 					(unit 1)
 				)
@@ -1987,8 +1923,8 @@
 		)
 	)
 	(symbol
-		(lib_id "hothouse-switching-no-branding-eagle-import:SPST.PBS.MOM")
-		(at 139.7 121.92 0)
+		(lib_id "power:PWR_FLAG")
+		(at 121.92 91.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1996,19 +1932,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6e64825f-9c7a-4c48-8cb9-a4b4b354058f")
-		(property "Reference" "SW_2"
-			(at 135.89 121.92 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.778 1.5113)
-				)
-			)
-		)
-		(property "Value" "SPST.PBS.MOM"
-			(at 139.7 121.92 0)
+		(uuid "62df8df8-865a-43ae-9a03-d058032c3685")
+		(property "Reference" "#FLG01"
+			(at 121.92 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2018,8 +1944,18 @@
 				)
 			)
 		)
-		(property "Footprint" "hothouse-switching-no-branding:SPST.PBS.MOM"
-			(at 139.7 121.92 0)
+		(property "Value" "PWR_FLAG"
+			(at 121.92 87.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2030,7 +1966,85 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 139.7 121.92 0)
+			(at 121.92 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 121.92 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fbc8048e-39d0-4dd9-9a57-80194cbc80c8")
+		)
+		(instances
+			(project "hothouse-switching-no-branding"
+				(path "/71f2e56d-3b46-41f0-afad-ad39bd09ebd9"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "hothouse-switching-no-branding-eagle-import:SPST.PBS.MOM")
+		(at 167.64 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6e64825f-9c7a-4c48-8cb9-a4b4b354058f")
+		(property "Reference" "SW_2"
+			(at 170.24 70.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SPST.PBS.MOM"
+			(at 170.24 72.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "hothouse-switching-no-branding:SPST.PBS.MOM"
+			(at 167.64 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2041,7 +2055,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 139.7 121.92 0)
+			(at 167.64 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2059,7 +2073,7 @@
 		)
 		(instances
 			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
+				(path "/71f2e56d-3b46-41f0-afad-ad39bd09ebd9"
 					(reference "SW_2")
 					(unit 1)
 				)
@@ -2068,7 +2082,7 @@
 	)
 	(symbol
 		(lib_id "hothouse-switching-no-branding-eagle-import:CONN_06SILK_FEMALE_PTH")
-		(at 111.76 88.9 0)
+		(at 35.56 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2078,29 +2092,27 @@
 		(dnp no)
 		(uuid "6f8267aa-dadf-4378-ad75-6ddc70209ff3")
 		(property "Reference" "J1"
-			(at 106.68 78.232 0)
+			(at 33.66 33.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.778 1.5113)
+					(size 1.27 1.27)
 				)
-				(justify left bottom)
 			)
 		)
 		(property "Value" "RA 6Pin SMD"
-			(at 106.68 98.806 0)
+			(at 33.66 55.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.778 1.5113)
+					(size 1.27 1.27)
 				)
-				(justify left bottom)
 			)
 		)
 		(property "Footprint" "hothouse-switching-no-branding:1X06"
-			(at 111.76 88.9 0)
+			(at 35.56 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2111,7 +2123,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 111.76 88.9 0)
+			(at 35.56 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2122,7 +2134,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 111.76 88.9 0)
+			(at 35.56 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2133,7 +2145,7 @@
 			)
 		)
 		(property "PROD_ID" "CONN-11293"
-			(at 111.76 103.378 0)
+			(at 35.56 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2144,7 +2156,7 @@
 			)
 		)
 		(property "SF_ID" "GPS-00579"
-			(at 111.76 104.902 0)
+			(at 35.56 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2174,7 +2186,7 @@
 		)
 		(instances
 			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
+				(path "/71f2e56d-3b46-41f0-afad-ad39bd09ebd9"
 					(reference "J1")
 					(unit 1)
 				)
@@ -2182,164 +2194,8 @@
 		)
 	)
 	(symbol
-		(lib_id "hothouse-switching-no-branding-eagle-import:GND")
-		(at 106.68 132.08 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "791a5667-f6bd-47b0-972b-c8c15d500eb7")
-		(property "Reference" "#GND3"
-			(at 106.68 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 104.775 135.255 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.778 1.5113)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" ""
-			(at 106.68 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 106.68 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "41ecc866-dfbb-4b7a-b9ff-e52497b604fd")
-		)
-		(instances
-			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
-					(reference "#GND3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "hothouse-switching-no-branding-eagle-import:GND")
-		(at 208.28 101.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b068a848-c9d2-4011-87fd-9a6612601e44")
-		(property "Reference" "#GND9"
-			(at 208.28 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 206.375 104.775 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.778 1.5113)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" ""
-			(at 208.28 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 208.28 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5f2f6c0a-3af1-47a6-8392-58b104553e1c")
-		)
-		(instances
-			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
-					(reference "#GND9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "hothouse-switching-no-branding-eagle-import:PADS.RND_NL")
-		(at 119.38 78.74 0)
+		(at 198.12 66.04 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2349,29 +2205,29 @@
 		(dnp no)
 		(uuid "b10b1dfd-d5b1-4cb8-a439-26f9a13ac488")
 		(property "Reference" "U$5"
-			(at 119.38 78.74 0)
-			(hide yes)
+			(at 200.72 68.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "PADS.RND_NL"
-			(at 119.38 78.74 0)
-			(hide yes)
+			(at 200.72 71.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "hothouse-switching-no-branding:PAD2"
-			(at 119.38 78.74 0)
+			(at 198.12 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2382,7 +2238,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 119.38 78.74 0)
+			(at 198.12 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2393,7 +2249,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 119.38 78.74 0)
+			(at 198.12 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2408,7 +2264,7 @@
 		)
 		(instances
 			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
+				(path "/71f2e56d-3b46-41f0-afad-ad39bd09ebd9"
 					(reference "U$5")
 					(unit 1)
 				)
@@ -2417,7 +2273,7 @@
 	)
 	(symbol
 		(lib_id "hothouse-switching-no-branding-eagle-import:SPST.PBS.MOM")
-		(at 106.68 121.92 180)
+		(at 137.16 71.12 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2427,28 +2283,29 @@
 		(dnp no)
 		(uuid "c7e32fb6-d9f2-4484-a610-0fd7bfeebc33")
 		(property "Reference" "SW_1"
-			(at 110.49 121.92 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.778 1.5113)
-				)
-			)
-		)
-		(property "Value" "SPST.PBS.MOM"
-			(at 106.68 121.92 0)
-			(hide yes)
+			(at 139.76 70.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
+			)
+		)
+		(property "Value" "SPST.PBS.MOM"
+			(at 139.76 72.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "hothouse-switching-no-branding:SPST.PBS.MOM"
-			(at 106.68 121.92 0)
+			(at 137.16 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2459,7 +2316,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 121.92 0)
+			(at 137.16 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2470,7 +2327,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 106.68 121.92 0)
+			(at 137.16 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2488,164 +2345,8 @@
 		)
 		(instances
 			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
+				(path "/71f2e56d-3b46-41f0-afad-ad39bd09ebd9"
 					(reference "SW_1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "hothouse-switching-no-branding-eagle-import:GND")
-		(at 180.34 132.08 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "eaa43e67-de71-4c19-883b-2a41fbc2cfff")
-		(property "Reference" "#GND8"
-			(at 180.34 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 178.435 135.255 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.778 1.5113)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" ""
-			(at 180.34 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 180.34 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 180.34 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "430a4f41-962e-4868-bfb4-6e95a1da88d3")
-		)
-		(instances
-			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
-					(reference "#GND8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "hothouse-switching-no-branding-eagle-import:GND")
-		(at 170.18 132.08 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ef0271e7-7540-4bd4-adee-7bf5c39bf669")
-		(property "Reference" "#GND7"
-			(at 170.18 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 168.275 135.255 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.778 1.5113)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" ""
-			(at 170.18 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 170.18 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 170.18 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f2ff4291-a0b4-4e2a-ad17-5a392c8fec0b")
-		)
-		(instances
-			(project "hothouse-switching-no-branding"
-				(path "/f5f9fd1a-6ee3-4de5-a2ee-c838b45749bc"
-					(reference "#GND7")
 					(unit 1)
 				)
 			)
