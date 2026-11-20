@@ -410,7 +410,7 @@ The conversion keeps the netlist, copper, holes and outline of the Eagle boards.
 
 * **Net names.** Eagle's unnamed nets (`N$1` and so on) take KiCad's generated names, for example `Net-(C1-Pad1)`. Named nets are unchanged.
 * **References.** KiCad requires a reference to end in a digit, so the importer appended `0` to `INPUT`, `OUTPUT` and `PWR` on the I/O board.
-* **Design rules.** The Eagle rules are in each `.kicad_pro`: clearance 0.127mm, minimum track 0.127mm, copper to edge 0.1778mm (0.3mm on the main board, see Plane edge below), minimum hole 0.3mm. The default net class is 0.254mm tracks with 0.604mm / 0.35mm vias.
+* **Design rules.** The Eagle rules are in each `.kicad_pro`: clearance 0.127mm, minimum track 0.127mm, minimum hole 0.3mm. Copper to edge is 0.3mm where Eagle has 0.1778mm; see Plane edge under each board below. The default net class is 0.254mm tracks with 0.604mm / 0.35mm vias.
 * **Symbol fields.** Fields such as `MANUFACTURER_PART_NUMBER` and `PROD_ID` are copied from the symbols to the footprints as hidden fields, so the board and schematic agree.
 * **Mechanical footprints.** The OSHW logo (`U$1`) and, on the main board, the 125B drill outline (`U$2`) have no schematic symbol. They are marked board-only and excluded from the BOM and position files.
 * **Schematic rule check.** No-connect flags are on the unused pins (12 Daisy Seed pins on the main board, 2 switch contacts on the I/O output jack). Supply rails with no driving pin have a `PWR_FLAG`. Some imported pin types were corrected: the regulator's `IN` and `OUT` were typed the wrong way round, supply pins on the Seed, op-amp and regulator are now power inputs, the Seed's `+3V3_A` pin is a power output, and the diode, DC jack and the switching board's ground pad are passive. None of this changes a net.
@@ -444,6 +444,7 @@ The conversion keeps the netlist, copper, holes and outline of the Eagle boards.
 The `PWR` hole is 0.03mm larger because the original round hole sat 0.03mm off the slot's centre line; the oval hole takes in both.
 
 * **Duplicate zone.** The switching board had two identical ground zones on the back. One is removed.
+* **Plane edge.** The copper-to-edge rule is 0.3mm, as on the main board, so the ground planes on both sides stop 0.30mm from the board edge. With Eagle's 0.1778mm rule KiCad filled them to 0.18mm, which is under JLCPCB's 0.2mm minimum for a routed edge. The pull-back takes the fill on the I/O board from 950.2mm² to 933.3mm² on the front and from 950.8mm² to 933.8mm² on the back, and on the switching board from 1209.1mm² to 1189.8mm² and from 1187.7mm² to 1168.4mm². Each fill is still one piece, and no other copper is within 0.3mm of the edge. The original gerbers of these two boards were not compared at the edge.
 
 ## How The Conversion Was Checked
 
@@ -494,7 +495,7 @@ Checked with `kicad-cli` 10.0.8.
 
 The warnings are about silkscreen: silkscreen crossing pads (clipped at the solder mask when plotted), reference text smaller than KiCad's default minimums (the Eagle text sizes), overlaps, and, on the I/O and switching boards, silkscreen near the board edge. Four on the main board are of other kinds: `J4`, `J5` and `J6` differ from their library footprint because the outline was removed, and a zero-length track stub is left over from Eagle.
 
-The main board was also checked against JLCPCB's published limits for 1 and 2 layer, 1oz boards, using the rule file [`JLCPCB-2L-1oz.kicad_dru`](https://github.com/Cimos/kicad-druid/blob/main/JLCPCB/JLCPCB-2L-1oz.kicad_dru) with one rule added that holds all copper 0.2mm from the board edge. It reports no errors. The rule file is not part of the project; to repeat the check, copy it next to the board as `hothouse-no-branding.kicad_dru` and run the DRC command below.
+All three boards were also checked against JLCPCB's published limits for 1 and 2 layer, 1oz boards, using the rule file [`JLCPCB-2L-1oz.kicad_dru`](https://github.com/Cimos/kicad-druid/blob/main/JLCPCB/JLCPCB-2L-1oz.kicad_dru) with one rule added that holds all copper 0.2mm from the board edge. It reports no errors. The rule file is not part of the project; to repeat the check, copy it next to the board as `<name>.kicad_dru` and run the DRC command below.
 
 To repeat the checks:
 
