@@ -125,9 +125,9 @@ Silkscreen: `EXP` above the header and `R`, `T`, `S` beside the pads. The header
 
 | ITEM | DETAIL |
 | :--- | :--- |
-| Jack | [Tayda SKU: A-6115](https://www.taydaelectronics.com/3-5mm-stereo-enclosed-socket.html), 3.5mm Enclosed Stereo Socket. Panel mount, M6 thread, 18.5mm deep including lugs |
+| Jack | [Tayda SKU: A-7601](https://www.taydaelectronics.com/3-5-mm-low-profile-stereo-audio-jack-1.html), PJ-392A-1 3.5mm 3 Poles Audio Socket. Plastic body, M8 thread, mounted from outside the enclosure with the nut inside. 7.8mm in diameter and 17.2mm behind the flange including terminals |
 | Wiring | Tip to `J4` `T`, ring to `J4` `R`, sleeve to `J4` `S`. Leads of about 70mm; `J4` is on the opposite edge of the board from the jack |
-| Hole | 6.2mm diameter, on the right wall of the enclosure (the wall with the Daisy Seed USB hole) |
+| Hole | 8.2mm diameter, on the right wall of the enclosure (the wall with the Daisy Seed USB hole) |
 | Hole centre | 21.3mm below the centre line of the face toward the footswitches, which is 39.0mm from the centre of the USB hole, and 20mm down from the face surface |
 
 The hole is in the middle of the 12mm gap between the lower edge of the main PCB and the switching daughterboard. The position is computed from the board files and has not been measured on a built pedal; the 20mm depth is a choice, not a constraint. Check the gap on a real unit before drilling. The hole is not on either drill template.

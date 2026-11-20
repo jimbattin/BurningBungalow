@@ -68,11 +68,11 @@ With nothing plugged in the input reads 0, the same as heel down; there is no pl
 
 The jack is a panel-mount 3.5mm TRS socket (see the table below) on the right wall of the enclosure, the same wall as the Daisy Seed USB hole, wired to `J4` with three leads of about 70mm. `J4` is on the opposite edge of the board from the jack. Drill the hole:
 
-* Diameter 6.2mm
+* Diameter 8.2mm
 * Centre 21.3mm below the centre line of the face, toward the footswitches (39.0mm from the centre of the USB hole)
 * Centre 20mm down from the face surface
 
-That is the middle of the 12mm gap between the lower edge of the main PCB and the switching daughterboard. The position is computed from the board files, not measured on a built pedal, and is not on the drill templates: check the gap on your own unit before drilling. Any M6-threaded 3.5mm TRS jack no deeper than 18.5mm fits.
+That is the middle of the 12mm gap between the lower edge of the main PCB and the switching daughterboard. The position is computed from the board files, not measured on a built pedal, and is not on the drill templates: check the gap on your own unit before drilling. The jack in the table below mounts from outside the enclosure: its flange stays outside and its nut goes on from the inside. Its body is 7.8mm in diameter and reaches 17.2mm behind the flange, terminals included. The datasheet does not give the thread length, so check that the nut engages through the wall of your enclosure.
 
 ## MIDI Input
 
@@ -136,7 +136,9 @@ Budget-friendly through-hole components to complete the build and some sourcing 
 | 2 | [Mouser PN: 568-NRJ6HM1](https://www.mouser.com/ProductDetail/568-NRJ6HM1)| Neutrik NRJ6HM-1 1/4" Stereo Audio Connector | [Tayda SKU: A-6446](https://www.taydaelectronics.com/6-35mm-1-4-stereo-insulated-switched-cylindrical-socket-jack-pcb-pins.html) also works in a pinch; but the Neutrik part is recommended |
 | 2 | [Mouser PN: 568-NRJ6HM1](https://www.mouser.com/ProductDetail/568-NRJ-NUT-MN)| Neutrik NRJ-NUT-MN Mounting Nut for NRJ6HM-1 | |
 | 1 | [Mouser PN: 667-EEU-FR1E101B](https://www.mouser.com/ProductDetail/667-EEU-FR1E101B)| Panasonic EEU-FR1E101B Aluminum Electrolytic Capacitors - Radial Leaded 25VDC 100uF 6.3x11.2mm LS 5.0mm | Use whatever low-ESR capacitor you prefer |
-| 1 | [Tayda SKU: A-6115](https://www.taydaelectronics.com/3-5mm-stereo-enclosed-socket.html) | 3.5mm Enclosed Stereo Socket | Expression pedal input. Panel mount, M6 thread, 18.5mm deep including lugs. Wire tip to J4 `T`, ring to J4 `R`, sleeve to J4 `S` with leads of about 70mm |
+| 3 | [Tayda SKU: A-7601](https://www.taydaelectronics.com/3-5-mm-low-profile-stereo-audio-jack-1.html) | PJ-392A-1 3.5mm 3 Poles Audio Socket Panel Mount | Expression pedal input, MIDI input and MIDI output. Plastic body, M8 thread, 8.2mm hole. Wire tip to `T`, ring to `R` and sleeve to `S` of `J4`, `J5` and `J6`; the expression leads are about 70mm |
+| 3 | [Tayda SKU: A-5774](https://www.taydaelectronics.com/3-pin-2-54-mm-single-row-pin-header-strip.html) | 3 Pin 2.54mm Single Row Pin Header Strip | For `J4`, `J5` and `J6` |
+| 9 | [Tayda SKU: A-3482](https://www.taydaelectronics.com/premium-jumper-wires-awg24-female-female-200mm-pack-of-40.html) | Female Dupont jumper lead, 2.54mm | Three per jack. Sold as a pack of 40 female-to-female 200mm leads, so one pack is enough. Cut one end off, solder it to the jack and plug the female end onto the header |
 
 ## Credits And License
 
