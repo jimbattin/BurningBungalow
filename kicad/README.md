@@ -463,12 +463,19 @@ The `PWR` hole is 0.03mm larger because the original round hole sat 0.03mm off t
 | `BOM.csv`, `BOM.xls`, `CPL.csv`, `CPL.xls` | The original Hothouse files with the four expression input parts, the five MIDI input parts and the two MIDI output resistors added |
 | `hothouse-drill-template.pdf` | The original Hothouse drill template, unchanged |
 | `tayda-drill-template.md` | The hole list of Cleveland Music Co.'s Tayda drill template, with three holes added for the 3.5mm jacks |
+| `make_gerbers.py` | New. Plots the gerber and drill files of the KiCad boards and zips them for JLCPCB |
 
-Gerber files are not kept in this repository. To plot them for the main board, run these in `hothouse-no-branding`. The fabricator needs the nine gerber files and the drill file they write to `out/`, without the `.gbrjob` file:
+Gerber files are not kept in this repository. To plot and package them, run this in `../fabrication`. It needs `kicad-cli` on the PATH:
 
 ```
-kicad-cli pcb export gerbers -o out/ --layers F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts --subtract-soldermask --check-zones hothouse-no-branding.kicad_pcb
-kicad-cli pcb export drill -o out/ --format excellon --excellon-units mm hothouse-no-branding.kicad_pcb
+python3 make_gerbers.py
+```
+
+It writes one zip per board into `../fabrication`, named after the project, for example `hothouse-no-branding.zip`. Each holds the nine gerber files and the drill file the fabricator needs, without the `.gbrjob` file. To plot only some boards, name them: `python3 make_gerbers.py hothouse-no-branding`. The script runs these two commands on each board:
+
+```
+kicad-cli pcb export gerbers -o <dir>/ --layers F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts --subtract-soldermask --check-zones <name>.kicad_pcb
+kicad-cli pcb export drill -o <dir>/ --format excellon --excellon-units mm <name>.kicad_pcb
 ```
 
 Do not regenerate `CPL.csv` from KiCad. Its existing rows carry hand-tuned JLCPCB rotations and offsets (for example IC1 at 270 degrees) that a position export would lose; add or edit rows by hand.

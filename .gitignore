@@ -7,12 +7,12 @@ _autosave-*
 ~*
 .history/
 
-# kicad-cli plot output (kicad/README.md, "Fabrication Outputs")
-kicad/*/out/
+# Gerber zips written by fabrication/make_gerbers.py
+fabrication/*.zip
 
 # Spreadsheet lock files left by editing the BOM/CPL
 .~lock.*#
 
-# Python (overlay/make_overlay.py)
+# Python (overlay/make_overlay.py, fabrication/make_gerbers.py)
 __pycache__/
 *.pyc

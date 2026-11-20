@@ -61,7 +61,7 @@ See [kicad/README.md](kicad/README.md) for the conversion notes, the expression,
 
 ### fabrication Directory
 
-A BOM and CPL file in `.csv` and `.xls` formats is provided for assembly of the main board. You'll also find a DIY drill template in `.pdf` format for those wanting to drill their own 125B enclosures, and [`tayda-drill-template.md`](fabrication/tayda-drill-template.md), the hole list for Tayda's custom drill service with the holes for the three 3.5mm jacks. Gerber files are not included; plot them from the KiCad projects as described under [Fabrication Outputs](kicad/README.md#fabrication-outputs).
+A BOM and CPL file in `.csv` and `.xls` formats is provided for assembly of the main board. You'll also find a DIY drill template in `.pdf` format for those wanting to drill their own 125B enclosures, and [`tayda-drill-template.md`](fabrication/tayda-drill-template.md), the hole list for Tayda's custom drill service with the holes for the three 3.5mm jacks. Gerber files are not included; `python3 make_gerbers.py` plots them from the KiCad projects and writes a zip per board for upload to JLCPCB, as described under [Fabrication Outputs](kicad/README.md#fabrication-outputs).
 
 ## Expression Pedal Input
 
@@ -179,6 +179,7 @@ Changes made to the original, by Jim Battin:
 * **Main PCB.** An [expression pedal input](#expression-pedal-input), a [MIDI input](#midi-input) and a [MIDI output](#midi-output) were added, with their headers `J4`, `J5` and `J6`.
 * **Assembly files.** `BOM.csv`, `CPL.csv` and their `.xls` copies gained the parts for those three additions.
 * **Drill template.** [`fabrication/tayda-drill-template.md`](fabrication/tayda-drill-template.md) is new. It lists the holes of Cleveland Music Co.'s Tayda template and adds three for the 3.5mm jacks.
+* **Gerber script.** [`fabrication/make_gerbers.py`](fabrication/make_gerbers.py) is new. It plots the gerber and drill files from the KiCad projects and zips them.
 * **Documentation.** This README was edited for the changes above, and [kicad/README.md](kicad/README.md) and the `overlay` directory are new.
 
 If you share or build on BurningBungalow, the license asks you to credit both BurningBungalow by Jim Battin and the original Hothouse by Cleveland Music Co., link to the license, say what you changed, and distribute your version under the same license.
