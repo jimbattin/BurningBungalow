@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "hothouse-io-no-branding")(type "KiCad")(uri "${KIPRJMOD}/hothouse-io-no-branding.pretty")(options "")(descr "Imported from Eagle"))
+)

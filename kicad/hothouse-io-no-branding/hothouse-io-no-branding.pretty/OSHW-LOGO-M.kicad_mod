@@ -1,0 +1,82 @@
+(footprint "OSHW-LOGO-M"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Open-Source Hardware (OSHW) Logo - Medium - Silkscreen\n\nSilkscreen logo for open-source hardware designs.\n\nDevices using:\n\n• OSHW_LOGO")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "b82b3a0a-6217-47ce-9875-2f3de8dd5143")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "OSHW-LOGO-M"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b42c7870-5457-4bd5-a1bf-e4c8ec5e4093")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b8aa5166-5999-44d7-9015-1ed445396534")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "85bbfabd-57bf-4708-88df-e85675c795b7")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy 0.421984 -1.703379) (xy 0.672349 -1.623252) (xy 0.90606 -1.502895) (xy 1.541801 -2.021281) (xy 2.021281 -1.541801)
+			(xy 1.502895 -0.90606) (xy 1.623252 -0.672349) (xy 1.703379 -0.421984) (xy 2.5195 -0.339128) (xy 2.5195 0.339128)
+			(xy 1.701192 0.422206) (xy 1.501506 0.904357) (xy 2.021281 1.541801) (xy 1.541801 2.021281) (xy 0.906067 1.502901)
+			(xy 0.638447 1.640838) (xy 0.252208 0.708395) (xy 0.558148 0.48994) (xy 0.653392 0.353574) (xy 0.716272 0.197201)
+			(xy 0.742289 0.030678) (xy 0.730102 -0.137419) (xy 0.680338 -0.298456) (xy 0.595561 -0.444122) (xy 0.480134 -0.566933)
+			(xy 0.339991 -0.660569) (xy 0.182354 -0.720206) (xy 0.015326 -0.742778) (xy -0.152488 -0.727123)
+			(xy -0.312454 -0.674046) (xy -0.456341 -0.586279) (xy -0.576741 -0.468339) (xy -0.667464 -0.326292)
+			(xy -0.723834 -0.167454) (xy -0.742683 -0.002358) (xy -0.660696 0.339187) (xy -0.564943 0.482488)
+			(xy -0.436698 0.601029) (xy -0.250843 0.705099) (xy -0.637803 1.639281) (xy -0.804474 1.561941) (xy -0.906954 1.503624)
+			(xy -1.541801 2.021281) (xy -2.021281 1.541801) (xy -1.501506 0.904357) (xy -1.701192 0.422206) (xy -2.5195 0.339128)
+			(xy -2.5195 -0.339128) (xy -1.701192 -0.422206) (xy -1.501506 -0.904357) (xy -2.021281 -1.541801)
+			(xy -1.541801 -2.021281) (xy -0.90606 -1.502895) (xy -0.672349 -1.623252) (xy -0.421984 -1.703379)
+			(xy -0.339128 -2.5195) (xy 0.339128 -2.5195)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "a45a07a2-3dfe-4a41-b94f-74b037395cd2")
+	)
+	(embedded_fonts no)
+)

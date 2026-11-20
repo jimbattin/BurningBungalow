@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64.0mm" height="119.0mm" viewBox="0 0 64.0 119.0">
+<rect x="0" y="0" width="64.0" height="119.0" rx="3.0" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="12.950" cy="12.510" r="3.850" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="32.000" cy="12.510" r="3.850" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="51.050" cy="12.510" r="3.850" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="12.950" cy="39.180" r="3.850" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="32.000" cy="39.180" r="3.850" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="51.050" cy="39.180" r="3.850" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="12.950" cy="63.920" r="3.300" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="32.000" cy="63.920" r="3.300" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="51.050" cy="63.920" r="3.300" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="12.960" cy="91.860" r="1.650" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="51.040" cy="91.860" r="1.650" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="12.960" cy="103.930" r="6.350" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<circle cx="51.040" cy="103.930" r="6.350" fill="none" stroke="#9a9a9a" stroke-width="0.08"/>
+<text x="12.950" y="22.838" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="2.4" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">KNOB 1</text>
+<text x="32.000" y="22.838" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="2.4" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">KNOB 2</text>
+<text x="51.050" y="22.838" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="2.4" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">KNOB 3</text>
+<text x="12.950" y="49.508" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="2.4" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">KNOB 4</text>
+<text x="32.000" y="49.508" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="2.4" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">KNOB 5</text>
+<text x="51.050" y="49.508" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="2.4" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">KNOB 6</text>
+<text x="12.950" y="71.248" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="2.4" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">TOGGLE 1</text>
+<text x="32.000" y="71.248" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="2.4" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">TOGGLE 2</text>
+<text x="51.050" y="71.248" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="2.4" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">TOGGLE 3</text>
+<text x="12.960" y="114.258" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="2.4" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">FOOTSWITCH 1</text>
+<text x="51.040" y="114.258" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="2.4" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">FOOTSWITCH 2</text>
+<text x="17.100" y="3.552" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="1.6" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">OUT</text>
+<text x="33.270" y="3.552" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="1.6" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">9V</text>
+<text x="49.460" y="3.552" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="1.6" font-weight="bold" letter-spacing="0.0" text-anchor="middle" fill="#000000">IN</text>
+<text x="32.000" y="84.100" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="5.0" font-weight="bold" letter-spacing="0.3" text-anchor="middle" fill="#000000">BURNINGBUNGALOW</text>
+<text x="32.000" y="88.100" font-family="Helvetica, 'Helvetica Neue', 'Nimbus Sans', Arial, sans-serif" font-size="1.6" font-weight="normal" letter-spacing="0.15" text-anchor="middle" fill="#000000">DIGITAL SIGNAL PROCESSOR</text>
+</svg>
