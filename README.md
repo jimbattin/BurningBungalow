@@ -77,7 +77,7 @@ The main PCB has a 3-pad header, `J4` (silkscreen `EXP`, pads `R` `T` `S`), at t
 | `T` | Tip | Wiper, through R20 1K into Daisy Seed D15 / ADC0 (Seed pin 22), with C19 100n and R21 1M to ground at the pin |
 | `S` | Sleeve | Ground |
 
-With nothing plugged in the input reads 0, the same as heel down; there is no plug detection. Firmware reads the pedal on Daisy Seed D15 / ADC0.
+With nothing plugged in, the first board reads about 4%, not 0, slightly above a pedal at heel down; there is no plug detection. Firmware reads the pedal on Daisy Seed D15 / ADC0.
 
 The jack is a panel-mount 3.5mm TRS socket (see the table below) in the lower hole on the right wall of the enclosure, the wall with the Daisy Seed USB cutout, wired to `J4` with three leads of about 70mm. `J4` is on the opposite edge of the board from the jack. See [Enclosure Jack Holes](#enclosure-jack-holes).
 

@@ -44,7 +44,7 @@ export function ControlsTab(p: Props) {
         </GroupBox>
         <GroupBox title="Expression" class="knobs">
           <div class="knob-exp">{knob(6)}</div>
-          <p class="hint">Reads 0 with no plug. Rock the pedal heel to toe.</p>
+          <p class="hint">Reads about 4 % with no plug. Rock the pedal heel to toe.</p>
         </GroupBox>
       </div>
       <GroupBox title="Toggles" class="toggles">

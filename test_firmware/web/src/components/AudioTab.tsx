@@ -216,8 +216,8 @@ function Metrics({ r }: { r: AudioReport }) {
 const KNOWN: Partial<Record<ConditionName, string>> = {
   MIDI_TX:
     "Known on the first board: the MIDI OUT loop current is drawn from 3V3_A. Even a saturated stream should be " +
-    "inaudible through a guitar cabinet (about +3 dB A-weighted, at 5–16 kHz). Feeding R23 from +3V3D removes it. " +
-    "See test_firmware/docs/AUDIO_TEST.md.",
+    "inaudible through a guitar cabinet (about +3 dB A-weighted, at 5–16 kHz). Feeding R23 from +3V3D removed it on " +
+    "the bench but brought noise of its own, so it is not a confirmed fix. See test_firmware/docs/AUDIO_TEST.md.",
 };
 
 function Interference({ r }: { r: AudioReport }) {

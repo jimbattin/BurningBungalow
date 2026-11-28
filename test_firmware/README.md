@@ -111,7 +111,7 @@ Exit codes: 0 pass, 1 fail, 2 usage or no device.
 2. Open the web UI. Press **Reset** in the checklist.
 3. **Knobs:** turn each knob fully anticlockwise and fully clockwise. Each passes once it has read ≤ 1 % and ≥ 99 %.
 4. **EXP:** with an expression pedal plugged in, rock it heel to toe: it passes at ≤ 2 % and ≥ 95 %. With no pedal
-   plugged in EXP reads near 0. Tick **Not fitted** if the jack is not populated.
+   plugged in EXP reads about 4 %, not 0. Tick **Not fitted** if the jack is not populated.
 5. **Toggles:** for each switch, set the lever up, middle and down, pressing the matching `Lever is …` button each
    time. A switch passes when all three read as set; a mismatch fails and says what was read.
 6. **Footswitches:** press and release each one. The count of extra edges shows contact bounce.
@@ -148,9 +148,10 @@ Checklist pass criteria:
 - **TONE_L/TONE_R fail with "no loopback"**: the stereo TRS cable is not plugged OUT → IN.
 - **The MIDI loopback receives 0 bytes**: no cable from MIDI OUT to MIDI IN (or MIDI IN/OUT is not fitted).
 - **Interference fails on MIDI_TX and USB**: known on the first board. A saturated MIDI output stream raises the
-  noise about 9 dB; it should be inaudible through a guitar cabinet, the web UI says so next to the MIDI_TX row, and it
-  goes away when R23 is fed from `+3V3D` instead of `3V3_A`. USB traffic from the pedal raises it about 7 dB from
-  inside the Seed, only while USB is busy. See [AUDIO_TEST.md](docs/AUDIO_TEST.md#midi_tx-noise).
+  noise about 9 dB; it should be inaudible through a guitar cabinet, and the web UI says so next to the MIDI_TX row.
+  Feeding R23 from `+3V3D` removed it on the bench but brought noise of its own, so it is not a confirmed fix. USB
+  traffic from the pedal raises the noise about 7 dB from inside the Seed, only while USB is busy. See
+  [AUDIO_TEST.md](docs/AUDIO_TEST.md#midi_tx-noise).
 
 ## Pinout
 

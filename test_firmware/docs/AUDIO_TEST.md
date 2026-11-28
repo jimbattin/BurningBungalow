@@ -155,11 +155,11 @@ The MIDI_TX failure was traced with IDLE vs MIDI_TX captures in three cable setu
 - **The cause is the `3V3_A` rail.** As a bench test, the MIDI OUT jack's ring lead was moved from `J6` pad R to Seed
   pin 38 (`+3V3D`) through 10R, leaving R23 unused: same loop current, different rail. MIDI_TX then rose the noise
   0.1/0.4 dB (PASS) instead of 8 – 10 dB, the loudest spur fell from about −100 to −123.6 dBFS (the TX-edge residue
-  seen with no cable), and the 569-byte MIDI loopback still matched. **Fix for the next board revision: feed R23 from
-  `+3V3D` (Seed pin 38) instead of `3V3_A`.** Pin 38 sits beside pin 39 (`V_IN`, 9V) and the unbuffered audio input
-  tracks: keep the feed short and away from them. A long bodge wire with the soldering iron nearby added 60 Hz hum
-  (odd harmonics to −101 dBFS) until it was shortened and the iron moved away. Slower TX edges would not have helped:
-  the coupling follows the in-band current.
+  seen with no cable), and the 569-byte MIDI loopback still matched. **This is not a confirmed fix.** Feeding the loop
+  from `+3V3D` brought noise of its own on the bench: the bodge wire added 60 Hz hum (odd harmonics to −101 dBFS)
+  until it was shortened and the soldering iron moved away. Pin 38 sits beside pin 39 (`V_IN`, 9V) and the
+  unbuffered audio input tracks, so moving R23's supply there needs its own evaluation before a board revision
+  adopts it. Slower TX edges would not have helped: the coupling follows the in-band current.
 - **Knobs and EXP are unaffected.** Their spread is unchanged (e.g. 1.7 → 1.8 LSB standard deviation): the pots
   read against `3V3_A` itself, so its ripple cancels.
 
