@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks";
 import type { AudioReport, Metric, Spur } from "../analysis/audio";
 import { fixed, fmtHz, signedDb } from "../format";
-import { CONDITION, CONDITION_NAMES } from "../link/protocol";
+import { CONDITION, CONDITION_NAMES, type ConditionName } from "../link/protocol";
 import type { AudioRun, StepState } from "../state";
 import { GroupBox } from "./GroupBox";
 import { Lamp, type LampColor, VerdictLamp } from "./Lamp";
@@ -211,6 +211,15 @@ function Metrics({ r }: { r: AudioReport }) {
   );
 }
 
+/** Interference results already explained on the first board (docs/AUDIO_TEST.md "MIDI_TX noise"), shown when the
+ *  condition does not pass. */
+const KNOWN: Partial<Record<ConditionName, string>> = {
+  MIDI_TX:
+    "Known on the first board: the MIDI OUT loop current is drawn from 3V3_A. Even a saturated stream should be " +
+    "inaudible through a guitar cabinet (about +3 dB A-weighted, at 5–16 kHz). Feeding R23 from +3V3D removes it. " +
+    "See test_firmware/docs/AUDIO_TEST.md.",
+};
+
 function Interference({ r }: { r: AudioReport }) {
   return (
     <GroupBox title="Interference (against IDLE)">
@@ -248,6 +257,7 @@ function Interference({ r }: { r: AudioReport }) {
                     ADC jitter: {j}
                   </div>
                 ))}
+                {c.verdict !== "pass" && KNOWN[c.condition] && <p class="hint">{KNOWN[c.condition]}</p>}
               </td>
             </tr>
           ))}

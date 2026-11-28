@@ -85,7 +85,7 @@ The jack mounts from outside: its flange stays outside and its nut goes on from 
 
 ## Clearance Check
 
-Distances from each jack, with its nut, to the nearest parts. They are computed from the board files and the datasheets below, not measured on a built pedal. Tayda's tolerance on the side walls is ±1mm.
+Distances from each jack, with its nut, to the nearest parts. They are computed from the board files and the datasheets below, not measured on a built pedal. The first BurningBungalow pedal was built in an enclosure drilled from this template, with all three jacks fitted. Tayda's tolerance on the side walls is ±1mm.
 
 | HOLE | NEAREST PARTS |
 | :---: | :--- |
@@ -108,7 +108,7 @@ What the figures rest on:
 
 Not covered:
 
-* **A built pedal.** Nothing here was measured on one. Check the gap and the depth of the boards on your own unit before drilling by hand.
+* **A built pedal.** The clearances were not measured on one. The first pedal was built in an enclosure drilled from this template, with all three jacks fitted. Check the gap and the depth of the boards on your own unit before drilling by hand.
 * **The lid rib.** Its 1.8mm depth is read from the drawing; how far it stands in from the wall is not dimensioned.
 * **Leads.** The leads and the ribbon cable are flexible and are not modelled, apart from keeping the jack in hole 19 above the level at which the ribbon cable enters the switching daughterboard.
 * **Plugs.** Holes 17 and 18 are 20.5mm apart, and hole 17 is 17.85mm from the centre of the USB rectangle. Plug bodies were not checked against each other.

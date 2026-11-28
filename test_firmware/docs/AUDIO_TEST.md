@@ -92,7 +92,9 @@ Each spur is labelled with every source whose harmonic lies within ±17.6 Hz (1.
 | MIDI bit rate aliases | \|31250 n − 48000 round(31250 n / 48000)\| for n = 1–5 (16750 Hz for n = 1) |
 
 The LED PWM family is dense (one line every 195 Hz), so it matches many frequencies by coincidence; read it together
-with the condition the spur appeared in.
+with the condition the spur appeared in. The MIDI flood's messages are not quite back to back (the main loop leaves
+short gaps), so its real rate sits slightly below 1041.67 Hz and its upper harmonics drift out of the label's
+tolerance: on the first board the 15th read 15597.7 Hz, labelled `unknown`, rather than 15625 Hz.
 
 ## Limits
 
@@ -177,5 +179,31 @@ only if a high-gain patch amplifies it, and only if it enters on the codec's inp
 tell. The flood is a worst case (all-zero bytes back to back, the loop current on about 80 % of the time); MIDI
 clock alone switches about 1/50 as often and should stay below the IDLE floor (estimated, not measured).
 
-With the bodge in place, the remaining interference failure is USB (+7.9 dB). Without it, MIDI_TX fails as above;
-the board files still feed R23 from `3V3_A`.
+Back to stock after the bench tests (R23 fed from `3V3_A`, the 9 V adapter, both loopback cables): MIDI_TX +8.3 –
+9.0 dB with spurs up to −102.4 dBFS, USB +6.4 – 6.6 dB, everything else as above. This MIDI_TX failure is known: the
+web UI's Interference table shows a note on it saying so, and that it should be inaudible through a guitar cabinet.
+The board files still feed R23 from `3V3_A`.
+
+On a 9 V battery instead of the adapter, MIDI_TX rose 3.7 – 4.0 dB even with R23 fed from `+3V3D`, with tones at
+the flood's 1043 Hz, the 750 Hz audio block rate and the 199 Hz LED PWM rate; they went away on the adapter. A 9V
+battery's internal resistance lets the load steps through to the 9V rail that IC2 and the Seed regulate from (an
+inference; the battery voltage was not measured).
+
+### USB noise
+
+The USB condition's rise was traced by driving USB traffic from the host during plain IDLE captures, with the stock
+firmware (left channel; right within 0.2 dB):
+
+| Traffic during an IDLE capture | Rate | Noise rise |
+|---|---|---|
+| Host → pedal SysEx flood, which the pedal ignores | about 850 KB/s into the pedal | +0.8 – 1.2 dB |
+| HELLO 100/s, the pedal answering each with a LOG | about 13 KB/s out | +0.4 – 0.5 dB |
+| HELLO 1000/s (about 880 LOG replies/s) | about 120 KB/s out | +2.9 – 5.5 dB |
+| USB condition, the pedal's FILL flood | about 880 KB/s out | +7.0 – 7.5 dB |
+
+The noise follows the pedal transmitting, not the link being busy: the Seed driving the USB data lines. The rise and
+the 1 kHz-harmonic tones (up to −101 dBFS at 19 kHz) stayed the same within about 1 dB with the laptop on AC or on its
+battery, the pedal on its adapter or a 9V battery, and the wires inside the enclosure moved away from the audio path.
+With both ends on batteries there is no ground loop left, so the cause is inside the Seed. Not addressed: it occurs
+only while USB is connected and the pedal transmits heavily. The web UI's controls stream, about 6 KB/s, should add
+under 0.5 dB (inferred from the HELLO 100/s row), and with USB unplugged, as in use, there is none.

@@ -147,9 +147,10 @@ Checklist pass criteria:
 - **No DFU device within 30 s**: the running firmware does not know any DFU frame; use the manual BOOT/RESET flash.
 - **TONE_L/TONE_R fail with "no loopback"**: the stereo TRS cable is not plugged OUT → IN.
 - **The MIDI loopback receives 0 bytes**: no cable from MIDI OUT to MIDI IN (or MIDI IN/OUT is not fitted).
-- **Interference fails on MIDI_TX and USB**: expected on the first board, where a saturated MIDI output stream raises
-  the noise about 9 dB (inaudible in normal use; gone when R23 is fed from `+3V3D` instead of `3V3_A`) and USB
-  traffic about 7 dB. See [AUDIO_TEST.md](docs/AUDIO_TEST.md#midi_tx-noise).
+- **Interference fails on MIDI_TX and USB**: known on the first board. A saturated MIDI output stream raises the
+  noise about 9 dB; it should be inaudible through a guitar cabinet, the web UI says so next to the MIDI_TX row, and it
+  goes away when R23 is fed from `+3V3D` instead of `3V3_A`. USB traffic from the pedal raises it about 7 dB from
+  inside the Seed, only while USB is busy. See [AUDIO_TEST.md](docs/AUDIO_TEST.md#midi_tx-noise).
 
 ## Pinout
 
