@@ -4,7 +4,13 @@ This guide covers reading the controls of a BurningBungalow pedal from your own 
 
 BurningBungalow keeps every Hothouse control on the same Daisy Seed pin, so the [HothouseExamples](https://github.com/clevelandmusicco/HothouseExamples) repository and its `Hothouse` class (`src/hothouse.h`, `src/hothouse.cpp`) work unchanged for the knobs, toggles, footswitches, LEDs and audio. Start from its [Creating your own effects](https://github.com/clevelandmusicco/HothouseExamples/wiki/Creating-your-own-effects) page; it sets up a project with `create_new_proj.py`. The `Hothouse` class does not read the expression pedal or set up MIDI. This guide adds both.
 
-The code in this guide compiles against libDaisy v7.0.1-24 (`f7727ed`, the commit HothouseExamples pins) and v9.0.0 (the commit `test_firmware/` pins). It has not been run on a pedal.
+The code in this guide compiles against libDaisy v7.0.1-24 (`f7727ed`, the commit HothouseExamples pins) and v9.0.0 (the commit `test_firmware/` pins).
+
+It was run on the first BurningBungalow pedal:
+
+- **Setup.** The patch was applied with `git apply` to a HothouseExamples checkout (`dfe920c`). The example was built in a `create_new_proj.py` project against that checkout's libDaisy as `BOOT_SRAM`, and flashed with `bbtest.ts flash`.
+- **What worked as described.** KNOB_1, SW1 in all three positions, FS2 and LED2, the expression pedal, MIDI OUT → MIDI IN with a loop cable (about 2000 CC 11 messages, none lost) and the 2 s bootloader gesture. These were checked by ear and with USB log lines added to a copy of the example.
+- **Not tested on the pedal.** Receiving CC 7 (no external MIDI device), the `BOOT_NONE` flashing path, and the v9.0.0 build, which was only compiled.
 
 ## Pin Map
 
@@ -30,7 +36,9 @@ The switch inputs are active low: a closed contact grounds the pin, and libDaisy
 
 ### Knobs
 
-`hw.GetKnobValue(k)` returns 0.0 (fully anticlockwise) to 1.0 (fully clockwise), with libDaisy's `AnalogControl` smoothing of 2 ms. For a range or a curve, wrap the knob in a `daisy::Parameter`:
+`hw.GetKnobValue(k)` returns 0.0 (fully anticlockwise) to 1.0 (fully clockwise), with libDaisy's `AnalogControl` smoothing of 2 ms. With the libDaisy that HothouseExamples pins (`f7727ed`), every ADC reading is scaled by 31/32, so a knob tops out at about 0.969. The ADC averages 31 samples but divides by 32. This is the same on every unit; libDaisy v9.0.0 fixes it (commit `289779f`). If an effect needs the full range on `f7727ed`, divide by 0.96875 and clamp to 1.0.
+
+For a range or a curve, wrap the knob in a `daisy::Parameter`:
 
 ```cpp
 daisy::Parameter cutoff;
@@ -156,19 +164,28 @@ The pedal's wiper (tip) goes through R20 1K into D15 / ADC0, with C19 100n and R
 
 ### Scaling The Pedal
 
-`hw.GetExpressionValue()` returns the wiper voltage as 0.0 to 1.0, smoothed like a knob. Two things keep a pedal's travel from reaching exactly 0.0 and 1.0:
+`hw.GetExpressionValue()` returns the wiper voltage as 0.0 to 1.0, smoothed like a knob. A pedal's travel doesn't reach exactly 0.0 and 1.0, and where its ends fall differs from pedal to pedal and unit to unit:
 
-- **The ends:** the test harness passes a pedal that reads 2% or less at heel and 95% or more at toe. Use a dead zone at each end so heel and toe reach 0.0 and 1.0:
-  ```cpp
-  float ExpressionAmount(float raw) {
-    constexpr float kHeel = 0.03f, kToe = 0.95f;
-    const float x = (raw - kHeel) / (kToe - kHeel);
-    return x < 0.0f ? 0.0f : (x > 1.0f ? 1.0f : x);
-  }
-  ```
-- **No pedal:** with nothing plugged in, the first board reads about 4%, slightly above a pedal at heel. There is no plug detection, so firmware can't tell an empty jack from a pedal near heel. Treat the reading as a position either way.
+- **Pedal resistance.** The ring is fed through R19 220R, so toe tops out at the pedal's resistance over that resistance plus 220R: about 97.8% for a 10K pedal, 99.1% for 25K and 99.6% for 50K.
+- **The pedal itself.** Many pedals don't drive their pot to its ends, and some have a range trim.
+- **The Seed.** ADC offset and gain differ a little from Seed to Seed.
+- **libDaisy.** On `f7727ed`, every reading is also scaled by 31/32 (see [Knobs](#knobs)). A 10K pedal at toe then reads about 0.947.
 
-To find `kHeel` and `kToe` for your pedal, flash the [test harness](test_firmware/README.md) and rock the pedal while watching EXP on the Controls tab, or run `bun test_firmware/tools/bbtest.ts status`. Both show the reading in percent.
+On the first pedal, built against `f7727ed`, heel read 0.000 and toe 0.960.
+
+Use a dead zone at each end so heel and toe reach 0.0 and 1.0. The values below are a starting point that covers a 10K pedal on either libDaisy; measure yours:
+
+```cpp
+float ExpressionAmount(float raw) {
+  constexpr float kHeel = 0.03f, kToe = 0.92f;
+  const float x = (raw - kHeel) / (kToe - kHeel);
+  return x < 0.0f ? 0.0f : (x > 1.0f ? 1.0f : x);
+}
+```
+
+With nothing plugged in, the first board reads about 4%, slightly above a pedal at heel. There is no plug detection, so firmware can't tell an empty jack from a pedal near heel. Treat the reading as a position either way.
+
+To find `kHeel` and `kToe` for a pedal on a given unit, read it with the same firmware and libDaisy the effect uses. The [test harness](test_firmware/README.md) shows the reading in percent, on its Controls tab or with `bun test_firmware/tools/bbtest.ts status`. It is built against libDaisy v9.0.0, so multiply its figures by 0.96875 for an effect built against `f7727ed`.
 
 The pedal's taper is the pedal's own. If its travel feels uneven, apply a curve after scaling, for example `x * x`.
 
@@ -215,11 +232,13 @@ This example is a volume pedal that uses every control the `Hothouse` class does
 
 ```cpp
 // A volume pedal that uses every BurningBungalow control.
+//   FOOTSWITCH_2  effect on/off, LED_2 lit when on. It starts bypassed at
+//                 full volume: the controls below only act once FS2 turns the
+//                 effect on. FS1 is unused, apart from the bootloader gesture.
 //   KNOB_1        maximum level
 //   TOGGLESWITCH_1 UP: the expression pedal scales the level
 //                  MIDDLE: knob only
 //                  DOWN: MIDI CC 7 on MIDI IN scales the level
-//   FOOTSWITCH_2  bypass on/off, LED_2 lit when the effect is on
 //   MIDI OUT      the expression pedal as CC 11 on channel 1
 #include <cmath>
 
@@ -245,7 +264,7 @@ volatile float midi_volume = 1.0f;  // main loop -> audio callback
 // The pedal's raw 0-1 reading to 0-1 travel, with a dead zone at each end so
 // heel down reaches 0 and toe down reaches 1. Measure your own pedal.
 float ExpressionAmount(float raw) {
-  constexpr float kHeel = 0.03f, kToe = 0.95f;
+  constexpr float kHeel = 0.03f, kToe = 0.92f;
   const float x = (raw - kHeel) / (kToe - kHeel);
   return x < 0.0f ? 0.0f : (x > 1.0f ? 1.0f : x);
 }
