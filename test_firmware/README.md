@@ -148,8 +148,8 @@ Checklist pass criteria:
 - **TONE_L/TONE_R fail with "no loopback"**: the stereo TRS cable is not plugged OUT → IN.
 - **The MIDI loopback receives 0 bytes**: no cable from MIDI OUT to MIDI IN (or MIDI IN/OUT is not fitted).
 - **Interference fails on MIDI_TX and USB**: expected on the first board, where a saturated MIDI output stream raises
-  the noise about 9 dB (inaudible in normal use) and USB traffic about 7 dB; neither is addressed for now. See
-  [AUDIO_TEST.md](docs/AUDIO_TEST.md#midi_tx-noise).
+  the noise about 9 dB (inaudible in normal use; gone when R23 is fed from `+3V3D` instead of `3V3_A`) and USB
+  traffic about 7 dB. See [AUDIO_TEST.md](docs/AUDIO_TEST.md#midi_tx-noise).
 
 ## Pinout
 

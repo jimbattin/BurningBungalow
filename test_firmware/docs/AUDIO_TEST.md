@@ -150,12 +150,14 @@ The MIDI_TX failure was traced with IDLE vs MIDI_TX captures in three cable setu
   TX-low current for the flood's 30-bit message (2 dB rms, including its null at the 5th harmonic), rising about
   24 dB per decade above it: the coupling scales with the current's rate of change. L and R agree within 0.8 dB at
   every harmonic, as a supply or reference effect would.
-- **Not separated:** a step load on the Seed's `3V3_A` regulator (the likely cause; LED_PWM, which switches about
-  3 mA from the digital 3.3V, adds nothing) or the current steps sinking through PB6 into the MCU's ground. Feeding
-  R23 from Seed pin 38 (`+3V3D`) instead of `3V3_A` and rerunning the test would tell them apart. An RC feed for R23
-  (e.g. 47R and 22µF from `3V3_A`) is the other candidate fix; it moves the switched current into the board's ground
-  plane and would need its own measurement. Slower TX edges would not help: the coupling follows the in-band
-  current.
+- **The cause is the `3V3_A` rail.** As a bench test, the MIDI OUT jack's ring lead was moved from `J6` pad R to Seed
+  pin 38 (`+3V3D`) through 10R, leaving R23 unused: same loop current, different rail. MIDI_TX then rose the noise
+  0.1/0.4 dB (PASS) instead of 8 – 10 dB, the loudest spur fell from about −100 to −123.6 dBFS (the TX-edge residue
+  seen with no cable), and the 569-byte MIDI loopback still matched. **Fix for the next board revision: feed R23 from
+  `+3V3D` (Seed pin 38) instead of `3V3_A`.** Pin 38 sits beside pin 39 (`V_IN`, 9V) and the unbuffered audio input
+  tracks: keep the feed short and away from them. A long bodge wire with the soldering iron nearby added 60 Hz hum
+  (odd harmonics to −101 dBFS) until it was shortened and the iron moved away. Slower TX edges would not have helped:
+  the coupling follows the in-band current.
 - **Knobs and EXP are unaffected.** Their spread is unchanged (e.g. 1.7 → 1.8 LSB standard deviation): the pots
   read against `3V3_A` itself, so its ripple cancels.
 
@@ -175,4 +177,5 @@ only if a high-gain patch amplifies it, and only if it enters on the codec's inp
 tell. The flood is a worst case (all-zero bytes back to back, the loop current on about 80 % of the time); MIDI
 clock alone switches about 1/50 as often and should stay below the IDLE floor (estimated, not measured).
 
-Not addressed for now: the MIDI_TX interference item stays a FAIL against the default limits on this board.
+With the bodge in place, the remaining interference failure is USB (+7.9 dB). Without it, MIDI_TX fails as above;
+the board files still feed R23 from `3V3_A`.
