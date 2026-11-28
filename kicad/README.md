@@ -242,7 +242,7 @@ Not covered by this check:
 * **Older lines near the audio inputs.** `LED_2` runs 0.21mm from `LEFT_DAISY_IN` for about 10mm, and `LED_1`, `FSW_1` and `FSW_2` pass it at 0.21 to 0.24mm. These come from the Eagle layout and normally carry steady levels. Firmware that pulse-width modulates the LEDs would make them a larger noise source than `MIDI_RX`.
 * **Ground loop through the jack.** See the sleeve note under [Circuit](#circuit-1).
 
-To confirm on a built board, record the output with the input shorted, once with MIDI idle and once with MIDI clock and a dense controller stream running, and compare the two spectra.
+To confirm on a built board, record the output with the input shorted, once with MIDI idle and once with MIDI clock and a dense controller stream running, and compare the two spectra. The [test_firmware](../test_firmware/README.md) audio test performs this measurement: its MIDI_TX condition, with a MIDI cable from MIDI OUT to MIDI IN, floods both and compares the input's spectrum and noise with the IDLE condition's ([AUDIO_TEST.md](../test_firmware/docs/AUDIO_TEST.md)).
 
 ### Jack And Wiring
 
@@ -345,7 +345,7 @@ Measured from the board file. Unlike the MIDI input, no estimate of the voltage 
 * **Plane island.** The fill around POT5 pad 1 is now a separate island, joined to the rest of the plane only through that pad.
 * **Supply.** The loop current is switched on `3V3_A`, the rail the pots and the expression pedal use as their ADC reference. See [3.3V Load](#33v-load).
 
-To confirm on a built board, run the test described under [Noise Check](#noise-check) with the pedal sending MIDI instead of receiving it.
+To confirm on a built board, run the test described under [Noise Check](#noise-check) with the pedal sending MIDI instead of receiving it. The [test_firmware](../test_firmware/README.md) audio test performs this measurement: its MIDI_TX condition sends MIDI OUT back to back and compares the spectra with the IDLE condition's, and its LED_PWM condition does the same for the LED lines.
 
 ### Jack And Wiring
 
@@ -400,7 +400,7 @@ Not in the table:
 Not known:
 
 * **Rail rating.** The Daisy Seed and Seed3 datasheets give no current rating for pin 21 or pin 38, only "+3V3 (output only)", so there is no margin figure to compare the load with.
-* **Ripple.** The MIDI output switches its 7.5mA on and off at the MIDI bit rate, 31.25kbit/s, on `3V3_A`. The ripple this leaves on the rail, and so on the pot and expression pedal readings, was not estimated.
+* **Ripple.** The MIDI output switches its 7.5mA on and off at the MIDI bit rate, 31.25kbit/s, on `3V3_A`. The ripple this leaves on the rail, and so on the pot and expression pedal readings, was not estimated. The [test_firmware](../test_firmware/README.md) audio test performs this measurement: it compares each knob's and the expression input's ADC spread in the MIDI_TX and LED_PWM conditions with the IDLE condition's (ADC jitter).
 
 ## Differences From The Eagle Design
 

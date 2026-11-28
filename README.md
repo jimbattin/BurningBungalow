@@ -11,7 +11,7 @@ The expression and MIDI ports are optionally populated, surfaced on the pedal en
 
 See [Credits And License](#credits-and-license).
 
-The Hothouse's pots, switches, LEDs and audio connections are still on the same Daisy Seed pins, so code written for the Hothouse is expected to run unchanged: compile and flash any of the code in [the official Hothouse repository](https://github.com/clevelandmusicco/HothouseExamples), use the [Daisy Web Programmer](https://electro-smith.github.io/Programmer/) with the [pre-compiled binaries](https://github.com/clevelandmusicco/HothouseExamples/releases), or [write your own DSP code](https://github.com/clevelandmusicco/HothouseExamples/wiki/Creating-your-own-effects). The expression and MIDI connections are additions that firmware has to set up; none is provided here.
+The Hothouse's pots, switches, LEDs and audio connections are still on the same Daisy Seed pins, so code written for the Hothouse is expected to run unchanged: compile and flash any of the code in [the official Hothouse repository](https://github.com/clevelandmusicco/HothouseExamples), use the [Daisy Web Programmer](https://electro-smith.github.io/Programmer/) with the [pre-compiled binaries](https://github.com/clevelandmusicco/HothouseExamples/releases), or [write your own DSP code](https://github.com/clevelandmusicco/HothouseExamples/wiki/Creating-your-own-effects). The expression and MIDI connections are additions that firmware has to set up; the [test harness](test_firmware/README.md) in `test_firmware/` sets them up to test a built pedal, but no effect firmware is provided here.
 
 This repository contains the open source hardware files: the KiCad projects, the BOM and CPL files for assembly at JLCPCB, and the enclosure drill templates. Also included are suggestions for the various through-hole components and other hardware required.
 
@@ -62,6 +62,10 @@ See [kicad/README.md](kicad/README.md) for the conversion notes, the expression,
 ### fabrication Directory
 
 A BOM and CPL file in `.csv` and `.xls` formats is provided for assembly of the main board. You'll also find a DIY drill template in `.pdf` format for those wanting to drill their own 125B enclosures, and [`tayda-drill-template.md`](fabrication/tayda-drill-template.md), the hole list for Tayda's custom drill service with the holes for the three 3.5mm jacks. Gerber files are not included; `python3 make_gerbers.py` plots them from the KiCad projects and writes a zip per board for upload to JLCPCB, as described under [Fabrication Outputs](kicad/README.md#fabrication-outputs).
+
+### test_firmware Directory
+
+A test harness for a built pedal: Daisy Seed firmware, a browser UI and a command line that exercise the footswitches, LEDs, toggles, knobs, expression input, the stereo audio path (gain, distortion, crosstalk, noise and the interference from MIDI, LED PWM and USB) and MIDI IN and OUT, and save a pass/fail report. The CLI flashes the Seed over USB without touching the pedal. See [test_firmware/README.md](test_firmware/README.md).
 
 ## Expression Pedal Input
 

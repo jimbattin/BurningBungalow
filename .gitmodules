@@ -1,0 +1,3 @@
+[submodule "test_firmware/daisy/libDaisy"]
+	path = test_firmware/daisy/libDaisy
+	url = https://github.com/electro-smith/libDaisy

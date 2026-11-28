@@ -1,0 +1,132 @@
+# The audio test
+
+The audio test loops the pedal's stereo output back into its stereo input with a TRS patch cable and measures gain,
+distortion, crosstalk, the noise floor, and how much MIDI, LED PWM and USB traffic leak into the audio path. The
+pedal captures and computes power spectra (`daisy/src/spectrum.h`, `daisy/src/main.cpp`); the host pulls them and
+computes every metric and verdict (`web/src/analysis/audio.ts`, shared by the web UI's Audio tab and
+`tools/bbtest.ts audio`). The limits are in one file, `web/src/analysis/limits.ts`.
+
+## Conditions
+
+Each condition is one CAPTURE (docs/PROTOCOL.md):
+
+| Condition | Outputs | Window | Stimulus during the capture |
+|---|---|---|---|
+| TONE_L | 996.09 Hz tone on L, R silent | rect | — |
+| TONE_R | tone on R, L silent | rect | — |
+| IDLE | silent | BH4 | LEDs off, MIDI idle, USB quiet (the baseline) |
+| MIDI_TX | silent | BH4 | MIDI OUT sends `90 00 00` back to back; with the MIDI loop cable fitted, MIDI IN receives it too |
+| LED_PWM | silent | BH4 | both LEDs at duty 128 of the 195.3 Hz software PWM |
+| USB | silent | BH4 | the pedal sends FILL messages as fast as USB takes them |
+
+The LEDs are off in every condition but LED_PWM and come back to their duties afterwards. The panel interrupt (TIM5 at
+50 kHz: LED PWM and footswitch sampling) runs in every condition, IDLE included, so anything it couples into the audio
+is part of the baseline.
+
+## Capture
+
+- 48 kHz, block size 64. The tone is a 4096-sample table holding exactly 85 cycles (bin 85, 996.09375 Hz) at
+  amplitude 0.25 (−12.04 dB re a full-scale sine), so it is periodic in the FFT length: all of its power falls in one
+  bin with a rectangular window.
+- After the outputs change, the pedal waits 500 ms, then records 98304 frames (2.048 s) of both inputs into SDRAM,
+  along with every ADC channel's min, max, mean and standard deviation (sampled once per audio block).
+- One condition takes about 2.9 s including the spectrum transfer; the six take under 20 s.
+
+## Spectrum
+
+Welch's method: 47 segments of N = 4096 with 50 % overlap (hop 2048), each with its mean removed and then windowed,
+`arm_rfft_fast_f32`, |X|² accumulated. With S1 = Σw and M = 47 segments:
+
+    p[k] = (2 / (S1² M)) Σ_m |X_m[k]|²      for 1 ≤ k ≤ 2047
+    p[k] = (1 / (S1² M)) Σ_m |X_m[k]|²      for k = 0 and k = 2048
+
+so a bin-centred sine of amplitude A reads p[k] = A²/2. Windows:
+
+- rect, all ones: ENBW 1 bin. For the tone conditions.
+- BH4, the periodic 4-term Blackman-Harris `0.35875 − 0.48829 cos(2πn/N) + 0.14128 cos(4πn/N) − 0.01168 cos(6πn/N)`:
+  ENBW 2.0044 bins, sidelobes below −92 dB. For the silent conditions.
+
+`ENBW = N Σw² / (Σw)²`; noise power in a band is Σp / ENBW.
+
+## Metrics
+
+Units: `f(k) = k · 48000 / 4096` (11.72 Hz per bin), `dBFS(P) = 10 log10(P / 0.5)` (0 dBFS = a full-scale sine). The
+analysis band is bins 4 (46.9 Hz) to 1706 (19.99 kHz).
+
+Tone conditions (driven channel d, other channel o):
+
+| Metric | Definition |
+|---|---|
+| level | dBFS(Pd[85]) |
+| gain | level + 12.04 dB |
+| THD+N | 10 log10((Σ_{4..1706} Pd − Pd[85]) / Pd[85]) |
+| THD | 10 log10(Σ_{n=2..20} Pd[85 n] / Pd[85]) (informational) |
+| crosstalk | dBFS(Po[85]) − level |
+| DC | the capture's mean of channel d |
+| no loopback | level < −40 dBFS: FAIL, "connect a stereo TRS cable OUT→IN" |
+| clipping | peak ≥ 0.99: FAIL |
+
+Silent conditions:
+
+- **noise** = dBFS(Σ_{4..1706} p / ENBW), per channel.
+- **baseline spurs** (IDLE): local maxima (at least every bin within ±2) standing at least 10 dB above the median of
+  the 65 bins around them.
+- **interference spurs** (MIDI_TX, LED_PWM, USB against IDLE): local maxima at least 6 dB above IDLE's same bin and at
+  least −140 dBFS.
+- **noiseDelta** = noise − IDLE's noise.
+- **ADC jitter**: a knob or EXP channel whose max − min in a stimulus condition exceeds 2 × its IDLE spread + 64 LSB.
+
+## Source annotation
+
+Each spur is labelled with every source whose harmonic lies within ±17.6 Hz (1.5 bins), or `unknown`
+(`web/src/analysis/sources.ts`):
+
+| Source | Frequencies |
+|---|---|
+| mains | 50 Hz × n and 60 Hz × n, n ≤ 20 |
+| USB start of frame | 1 kHz × n |
+| audio block rate | 750 Hz × n |
+| LED PWM | 195.3125 Hz × n, n ≤ 100 |
+| MIDI byte rate | 3125 Hz × n |
+| MIDI flood | 1041.67 Hz × n: MIDI_TX's 3-byte messages back to back (30 bits at 31250 baud) |
+| MIDI bit rate aliases | \|31250 n − 48000 round(31250 n / 48000)\| for n = 1–5 (16750 Hz for n = 1) |
+
+The LED PWM family is dense (one line every 195 Hz), so it matches many frequencies by coincidence; read it together
+with the condition the spur appeared in.
+
+## Limits
+
+PASS / WARN, else FAIL (`web/src/analysis/limits.ts`). Engineering defaults for a Seed codec behind the HotHouse
+buffers, not measured figures.
+
+| Metric | PASS | WARN |
+|---|---|---|
+| \|gain\| | ≤ 6 dB | ≤ 12 dB |
+| L/R gain mismatch | ≤ 0.5 dB | ≤ 1.5 dB |
+| THD+N | ≤ −70 dB | ≤ −55 dB |
+| crosstalk | ≤ −60 dB | ≤ −45 dB |
+| IDLE noise | ≤ −85 dBFS | ≤ −75 dBFS |
+| baseline spurs | none ≥ −110 dBFS | none ≥ −90 dBFS |
+| per-condition noiseDelta | ≤ 1 dB | ≤ 3 dB |
+| per-condition spurs | none detected | any detected, all < −100 dBFS |
+
+Also: \|DC\| > 0.01 warns, and so does ADC jitter (the channel is named).
+
+The checklist's items: **Audio L** and **Audio R** are TONE_L's and TONE_R's metrics with the L/R mismatch;
+**Noise floor** is IDLE's noise, DC and baseline spurs; **Interference** is the worst of MIDI_TX, LED_PWM and USB.
+
+## Reading the plot
+
+The web UI's spectrum plot shows one condition and channel on a log-frequency axis (20 Hz – 24 kHz) in dBFS per bin
+(−160 to 0), with IDLE dimmed underneath. Spur markers carry their source labels. In a tone condition the driven
+channel shows the tone at 996 Hz and its harmonics at multiples of it; the other channel shows the crosstalk at
+996 Hz. In a stimulus condition, anything that rises above the dimmed IDLE trace came from the stimulus. A BH4 noise
+floor sits about 3 dB (10 log10 2.0044) above what a rectangular window of the same noise would show per bin.
+
+## First board
+
+On the first BurningBungalow main board (Seed `3-tac5242`, both loopback cables fitted), over three runs, the test
+read: gain −0.1/−0.2 dB, THD+N −76.4 to −78.8 dB, crosstalk −89 to −91 dB, IDLE noise −102.6 to −103.7 dBFS, and
+LED_PWM no change. IDLE's only spur was 60 Hz mains, at −113 to −109 dBFS (no spur, or a WARN, depending on the run).
+Two interference failures: MIDI_TX raised the noise 8–10 dB, with spurs up to −101 dBFS at the flood's 1041.67 Hz
+harmonics; USB raised it 6.6–7.6 dB, with spurs up to −100.5 dBFS at the 1 kHz start-of-frame harmonics.
