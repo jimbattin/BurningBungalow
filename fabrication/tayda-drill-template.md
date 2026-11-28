@@ -85,7 +85,7 @@ The jack mounts from outside: its flange stays outside and its nut goes on from 
 
 ## Clearance Check
 
-Distances from each jack, with its nut, to the nearest parts. They are computed from the board files and the datasheets below. The first BurningBungalow pedal was built with the specified parts in an enclosure drilled from this template: all three jacks fit and clear the boards with some room to spare. Plugs in holes 17 and 18, 20.5mm apart, clear each other, and a plug in hole 17, 17.85mm from the centre of the USB rectangle, clears a USB plug. Tayda's tolerance on the side walls is ±1mm.
+Distances from each jack, with its nut, to the nearest parts. They are computed from the board files and the datasheets below. The first BurningBungalow pedal was built with the specified parts in an enclosure drilled from this template: all three jacks fit and clear the boards, the lid rib, the leads and the ribbon cable with some room to spare. Plugs in holes 17 and 18, 20.5mm apart, clear each other, and a plug in hole 17, 17.85mm from the centre of the USB rectangle, clears a USB plug. Tayda's tolerance on the side walls is ±1mm.
 
 | HOLE | NEAREST PARTS |
 | :---: | :--- |
@@ -105,8 +105,3 @@ What the figures rest on:
 | Main PCB | Front surface 15.35mm below the face surface. That is 14mm nearer the face than the centre of the USB cutout: 8.5mm header, 2.5mm pin spacer and 1.6mm board of the Daisy Seed, and 1.4mm to the middle of its USB socket | Cleveland Music Co.'s USB cutout; header and Daisy Seed dimensions are nominal |
 | Main PCB parts | Toggle lugs with solder 4mm above the board, pot pins 3mm, C17 11.7mm, lead connectors on `J4`, `J5` and `J6` 16.5mm. Positions from the board file | Heights are assumptions, except C17 |
 | Switching daughterboard | Between 21.4mm and 23.0mm below the face surface: footswitch body 13.6mm, with the inner nut 2mm thick and 3.5mm above the body as in the Hothouse build guide. Position from the board file | [PBS-24B-2 datasheet](https://www.taydaelectronics.com/datasheets/files/A-4807.pdf) |
-
-Not covered:
-
-* **The lid rib.** Its 1.8mm depth is read from the drawing; how far it stands in from the wall is not dimensioned.
-* **Leads.** The leads and the ribbon cable are flexible and are not modelled, apart from keeping the jack in hole 19 above the level at which the ribbon cable enters the switching daughterboard.
