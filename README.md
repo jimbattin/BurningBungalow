@@ -11,7 +11,7 @@ The expression and MIDI ports are optionally populated, surfaced on the pedal en
 
 See [Credits And License](#credits-and-license).
 
-The Hothouse's pots, switches, LEDs and audio connections are still on the same Daisy Seed pins, so code written for the Hothouse is expected to run unchanged: compile and flash any of the code in [the official Hothouse repository](https://github.com/clevelandmusicco/HothouseExamples), use the [Daisy Web Programmer](https://electro-smith.github.io/Programmer/) with the [pre-compiled binaries](https://github.com/clevelandmusicco/HothouseExamples/releases), or [write your own DSP code](https://github.com/clevelandmusicco/HothouseExamples/wiki/Creating-your-own-effects). The expression and MIDI connections are additions that firmware has to set up; the [test harness](test_firmware/README.md) in `test_firmware/` sets them up to test a built pedal, but no effect firmware is provided here.
+The Hothouse's pots, switches, LEDs and audio connections are still on the same Daisy Seed pins, so code written for the Hothouse is expected to run unchanged: compile and flash any of the code in [the official Hothouse repository](https://github.com/clevelandmusicco/HothouseExamples), use the [Daisy Web Programmer](https://electro-smith.github.io/Programmer/) with the [pre-compiled binaries](https://github.com/clevelandmusicco/HothouseExamples/releases), or [write your own DSP code](https://github.com/clevelandmusicco/HothouseExamples/wiki/Creating-your-own-effects). The expression and MIDI connections are additions that firmware has to set up; the [test harness](test_firmware/README.md) in `test_firmware/` sets them up to test a built pedal, but no effect firmware is provided here. [DEVELOPING.md](DEVELOPING.md) explains how to read every control, the expression pedal and MIDI from your own firmware.
 
 This repository contains the open source hardware files: the KiCad projects, the BOM and CPL files for assembly at JLCPCB, and the enclosure drill templates. Also included are suggestions for the various through-hole components and other hardware required.
 
@@ -129,6 +129,7 @@ The jack in the table below mounts from outside the enclosure: its flange stays 
 
 ## Resources
 
+* [DEVELOPING.md](DEVELOPING.md) - Reading the knobs, toggles, footswitches, expression pedal and MIDI from your own firmware, and flashing it.
 * [HothouseExamples GitHub repo](https://github.com/clevelandmusicco/HothouseExamples) - The official Hothouse code examples repo with effects created in C++, Puredata/Plugdata, and Max.
 * [Cleveland Music Co. Hothouse DSP Pedal Kit](https://clevelandmusicco.com/hothouse-diy-digital-signal-processing-platform-kit/) - The retail kit made from the original Hothouse files.
 * [Cleveland Music Co. Hothouse Build Guide](https://github.com/clevelandmusicco/HothouseExamples/wiki/Cleveland-Music-Co.-Hothouse-DIY-Digital-Signal-Processing-Pedal-Kit-Build-Guide-(Stereo-Version)) - The build documentation for the retail kit.
@@ -184,7 +185,7 @@ Changes made to the original, by Jim Battin:
 * **Assembly files.** `BOM.csv`, `CPL.csv` and their `.xls` copies gained the parts for those three additions.
 * **Drill template.** [`fabrication/tayda-drill-template.md`](fabrication/tayda-drill-template.md) is new. It lists the holes of Cleveland Music Co.'s Tayda template and adds three for the 3.5mm jacks.
 * **Gerber script.** [`fabrication/make_gerbers.py`](fabrication/make_gerbers.py) is new. It plots the gerber and drill files from the KiCad projects and zips them.
-* **Documentation.** This README was edited for the changes above, and [kicad/README.md](kicad/README.md) and the `overlay` directory are new.
+* **Documentation.** This README was edited for the changes above, and [kicad/README.md](kicad/README.md), [DEVELOPING.md](DEVELOPING.md) and the `overlay` directory are new.
 
 If you share or build on BurningBungalow, the license asks you to credit both BurningBungalow by Jim Battin and the original Hothouse by Cleveland Music Co., link to the license, say what you changed, and distribute your version under the same license.
 

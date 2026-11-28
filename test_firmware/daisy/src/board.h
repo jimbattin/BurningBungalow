@@ -1,6 +1,6 @@
 // The BurningBungalow main board (a HotHouse fork with expression input, MIDI IN and MIDI OUT) on the Daisy Seed.
-// Pins, from the KiCad netlists (../../README.md "Hardware facts"):
-//   knobs 1-6 = D16-D21 (ADC, pots across 3V3_A/GND), EXP = A0 (D15, PC0; 0 with no plug);
+// Pins, from the KiCad netlists (../../README.md "Pinout"; ../../../README.md for the expression and MIDI circuits):
+//   knobs 1-6 = D16-D21 (ADC, pots across 3V3_A/GND), EXP = A0 (D15, PC0; about 4 % with no plug, no plug detection);
 //   SW1 up/down = D9/D10, SW2 = D7/D8, SW3 = D5/D6; FS1 = D25, FS2 = D26: grounded = active, internal pull-ups;
 //   LED1 = D22 (PA5), LED2 = D23 (PA4): high = on, through 1K (PA4 has no timer channel: panel.cpp's software PWM);
 //   MIDI OUT = D13 (PB6, USART1 TX), MIDI IN = D14 (PB7, USART1 RX).
