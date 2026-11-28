@@ -118,7 +118,8 @@ The checklist's items: **Audio L** and **Audio R** are TONE_L's and TONE_R's met
 ## Reading the plot
 
 The web UI's spectrum plot shows one condition and channel on a log-frequency axis (20 Hz – 24 kHz) in dBFS per bin
-(−160 to 0), with IDLE dimmed underneath. Spur markers carry their source labels. In a tone condition the driven
+(−160 to 0), with IDLE dimmed underneath. Markers label the 12 loudest spurs with their sources; the tables beside it
+list each condition's 8 loudest spurs and fold the rest under "N more". In a tone condition the driven
 channel shows the tone at 996 Hz and its harmonics at multiples of it; the other channel shows the crosstalk at
 996 Hz. In a stimulus condition, anything that rises above the dimmed IDLE trace came from the stimulus. A BH4 noise
 floor sits about 3 dB (10 log10 2.0044) above what a rectangular window of the same noise would show per bin.

@@ -16,7 +16,7 @@ The Hothouse's pots, switches, LEDs and audio connections are still on the same 
 This repository contains the open source hardware files: the KiCad projects, the BOM and CPL files for assembly at JLCPCB, and the enclosure drill templates. Also included are suggestions for the various through-hole components and other hardware required.
 
 >[!NOTE]
-> No step-by-step tutorial for having the boards fabricated is provided. It's assumed that anyone interested in using these files is already familiar with the fabrication process at their provider of choice. The original Hothouse files were tested by Cleveland Music Co. with JLCPCB only. The main board as modified here has passed KiCad's rule checks and JLCPCB's published limits for 2-layer boards, and gerbers plotted from it were compared layer by layer with the original ones, but it has not been fabricated or tested; see [kicad/README.md](kicad/README.md) for what was and was not checked.
+> No step-by-step tutorial for having the boards fabricated is provided. It's assumed that anyone interested in using these files is already familiar with the fabrication process at their provider of choice. The original Hothouse files were tested by Cleveland Music Co. with JLCPCB only. The main board as modified here has passed KiCad's rule checks and JLCPCB's published limits for 2-layer boards, and gerbers plotted from it were compared layer by layer with the original ones. A first board has been fabricated and assembled by JLCPCB; the [test harness](test_firmware/README.md) confirmed its audio path, MIDI input and MIDI output, but its panel controls, expression input and enclosure fit have not been checked yet. See [kicad/README.md](kicad/README.md#known-differences-and-open-points) for what was and was not checked.
 
 >[!IMPORTANT]
 > BurningBungalow is not affiliated with or endorsed by Cleveland Music Co. All of these materials are made available as [Open Source Hardware](https://oshwa.org/resources/open-source-hardware-definition/) distributed under the [Creative Commons Attribution-ShareAlike 4.0 International license](https://creativecommons.org/licenses/by-sa/4.0/), the license of the original. Before using these materials, read [Credits And License](#credits-and-license), the [LICENSE](LICENSE) file and the [README of the original repository](https://github.com/clevelandmusicco/open-source-pedals/blob/main/README.md).
@@ -91,7 +91,7 @@ The main PCB has a second 3-pad header, `J5` (silkscreen `MIDI IN`, pads `R` `T`
 | `T` | Tip | Current sink (DIN pin 5), the LED cathode of IC3 |
 | `S` | Sleeve | Ground through C21 100n only |
 
-IC3 drives Daisy Seed D14 / `USART1_RX` (Seed pin 15). Firmware has to set up MIDI on that pin; none was changed.
+IC3 drives Daisy Seed D14 / `USART1_RX` (Seed pin 15). Firmware has to set up MIDI on that pin; the [test harness](test_firmware/README.md) does, and no effect firmware is provided.
 
 The jack is a panel-mount 3.5mm TRS socket wired to `J5` with three leads of about 60mm; pad 1, the square one, is `R`. It goes in the upper hole on the right wall; see [Enclosure Jack Holes](#enclosure-jack-holes). A jack with a metal bushing ties the sleeve to the enclosure, and if the enclosure is grounded elsewhere, for example by the expression jack, C21 is bypassed. An insulated jack avoids that.
 
@@ -105,7 +105,7 @@ The main PCB has a third 3-pad header, `J6` (silkscreen `MIDI OUT`, pads `R` `T`
 | `T` | Tip | Current sink (DIN pin 5): Daisy Seed D13 / `USART1_TX` (Seed pin 14) through R24 10R |
 | `S` | Sleeve | Ground |
 
-Firmware has to set up MIDI on that pin; none was changed. D13 for TX and D14 for RX are the defaults of libDaisy's `MidiUartHandler`.
+Firmware has to set up MIDI on that pin; the [test harness](test_firmware/README.md) does, and no effect firmware is provided. D13 for TX and D14 for RX are the defaults of libDaisy's `MidiUartHandler`.
 
 The jack is a panel-mount 3.5mm TRS socket wired to `J6` with three leads of about 45mm; pad 1, the square one at the top, is `R`. It goes in the hole on the left wall; see [Enclosure Jack Holes](#enclosure-jack-holes). Do not leave a TS (mono) plug in this jack: it shorts ring to sleeve through R23 alone, which is about 330mA from the Seed's 3.3V pin and 1.1W in a 0.1W resistor.
 

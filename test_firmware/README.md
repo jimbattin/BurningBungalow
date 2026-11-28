@@ -139,12 +139,17 @@ Checklist pass criteria:
 ## Troubleshooting
 
 - **`busy: close other MIDI programs`** (EBUSY): a browser tab with the web UI, or `amidi`, holds the Seed's MIDI
-  port. Close it. `flash` falls back to `aseqsend` for the DFU frames in that case.
+  port. Close it. `flash` falls back to `aseqsend` for the DFU frames in that case; in one manual try `aseqsend` did
+  not move deco_seed into DFU while the same frame over rawmidi did, so if no DFU device appears, close the tab and
+  run `flash` again.
 - **Port named "Љ MIDI 1"**: the USB enumeration glitch the firmware's EP0 fix (`daisy/src/usb_link.cpp`) prevents;
   firmware without the fix shows it now and then after a flash. Unplug and replug USB.
 - **No DFU device within 30 s**: the running firmware does not know any DFU frame; use the manual BOOT/RESET flash.
 - **TONE_L/TONE_R fail with "no loopback"**: the stereo TRS cable is not plugged OUT → IN.
 - **The MIDI loopback receives 0 bytes**: no cable from MIDI OUT to MIDI IN (or MIDI IN/OUT is not fitted).
+- **Interference fails on MIDI_TX and USB**: expected on the first board, where a saturated MIDI output stream raises
+  the noise about 9 dB (inaudible in normal use) and USB traffic about 7 dB; neither is addressed for now. See
+  [AUDIO_TEST.md](docs/AUDIO_TEST.md#midi_tx-noise).
 
 ## Pinout
 

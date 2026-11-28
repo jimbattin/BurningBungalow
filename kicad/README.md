@@ -94,7 +94,7 @@ Behaviour to expect:
 
 ### Firmware
 
-The pin is `seed::A0` (the same pin as `seed::D15`) in libDaisy. The six pots already use ADC1 to ADC6, so the expression pedal is a seventh ADC channel that firmware has to configure. No firmware was changed as part of this work.
+The pin is `seed::A0` (the same pin as `seed::D15`) in libDaisy. The six pots already use ADC1 to ADC6, so the expression pedal is a seventh ADC channel that firmware has to configure. The [test_firmware](../test_firmware/README.md) harness does; no effect firmware is provided.
 
 ### PCB
 
@@ -181,7 +181,7 @@ In the schematic symbol, Seed pin 21 (`+3V3_A`) changed from bidirectional to a 
 
 ### Firmware
 
-The pin is Seed D14, `USART1_RX` (STM32 PB7), the pin libDaisy lists first for USART1 RX. No firmware was changed as part of this work.
+The pin is Seed D14, `USART1_RX` (STM32 PB7), the pin libDaisy lists first for USART1 RX. The [test_firmware](../test_firmware/README.md) harness uses it; no effect firmware is provided.
 
 ### PCB
 
@@ -242,7 +242,7 @@ Not covered by this check:
 * **Older lines near the audio inputs.** `LED_2` runs 0.21mm from `LEFT_DAISY_IN` for about 10mm, and `LED_1`, `FSW_1` and `FSW_2` pass it at 0.21 to 0.24mm. These come from the Eagle layout and normally carry steady levels. Firmware that pulse-width modulates the LEDs would make them a larger noise source than `MIDI_RX`.
 * **Ground loop through the jack.** See the sleeve note under [Circuit](#circuit-1).
 
-To confirm on a built board, record the output with the input shorted, once with MIDI idle and once with MIDI clock and a dense controller stream running, and compare the two spectra. The [test_firmware](../test_firmware/README.md) audio test performs this measurement: its MIDI_TX condition, with a MIDI cable from MIDI OUT to MIDI IN, floods both and compares the input's spectrum and noise with the IDLE condition's ([AUDIO_TEST.md](../test_firmware/docs/AUDIO_TEST.md)).
+To confirm on a built board, record the output with the input shorted, once with MIDI idle and once with MIDI clock and a dense controller stream running, and compare the two spectra. The [test_firmware](../test_firmware/README.md) audio test performs this measurement: its MIDI_TX condition, with a MIDI cable from MIDI OUT to MIDI IN, floods both and compares the input's spectrum and noise with the IDLE condition's ([AUDIO_TEST.md](../test_firmware/docs/AUDIO_TEST.md)). On the first board, MIDI IN receiving that flood added nothing measurable: the noise was the same within about 1dB with MIDI IN idle and the same stream sent to another device. The rise that remains comes from the MIDI output. See [MIDI_TX noise](../test_firmware/docs/AUDIO_TEST.md#midi_tx-noise).
 
 ### Jack And Wiring
 
@@ -269,7 +269,7 @@ JLCPCB counts a rotation counter-clockwise from the footprint in its own parts l
 * **IC3:** the TLP2361 footprint (`OPTO-SMD-5_L3.7-W4.6-P1.27-LS7.0-BR`) has pin 1 at the lower right. 180 puts it at the upper left, where the board has it. The 270 used for IC1 does not apply; the SOIC-14 footprint has pin 1 at the lower left.
 * **D2:** the 1N4148WS footprint has its cathode (pad 1) on the left. 90 puts it at the bottom, as for D1.
 
-The same reading gives the rotations the file already had from the earlier fabrication run: IC1 270, IC2 180, D1 90. Neither new rotation has been seen in a JLCPCB placement preview. Check both when ordering: IC3 pin 1 must be at CPL (36.85, 12.27) and D2's cathode at CPL (36.15, 5.85).
+The same reading gives the rotations the file already had from the earlier fabrication run: IC1 270, IC2 180, D1 90. On the first board, fabricated and assembled by JLCPCB from these files, both new rotations are right: the MIDI loopback test passes, which a reversed IC3, or a reversed D2 shunting the optocoupler LED, would prevent. For reference, IC3 pin 1 is at CPL (36.85, 12.27) and D2's cathode at CPL (36.15, 5.85).
 
 `J5` and the jack are through-hole parts fitted by hand and are not in the BOM or CPL.
 
@@ -304,7 +304,7 @@ Behaviour to expect:
 
 ### Firmware
 
-The pin is Seed D13, `USART1_TX` (STM32 PB6). With D14 for RX these are the defaults of libDaisy's `MidiUartHandler::Config` (`USART_1`, rx PB7, tx PB6). No firmware was changed as part of this work.
+The pin is Seed D13, `USART1_TX` (STM32 PB6). With D14 for RX these are the defaults of libDaisy's `MidiUartHandler::Config` (`USART_1`, rx PB7, tx PB6). The [test_firmware](../test_firmware/README.md) harness uses it; no effect firmware is provided.
 
 ### PCB
 
@@ -506,14 +506,13 @@ kicad-cli pcb drc --schematic-parity --severity-all <name>.kicad_pcb
 
 ## Known Differences And Open Points
 
-* **Not yet fabricated.** The main board with the expression input, MIDI input and MIDI output has not been built. The original Hothouse main board and both daughterboards have.
+* **First board.** The main board with the expression input, MIDI input and MIDI output has been fabricated and assembled by JLCPCB from these files. The [test_firmware](../test_firmware/README.md) harness confirmed the audio path (gain, distortion, crosstalk and noise within its limits), MIDI IN and MIDI OUT (a 569-byte loopback with no errors). Not yet checked on it: the knobs over their full travel, the toggles, the footswitches, the LEDs, the expression input over a pedal's travel, and the fit in an enclosure. The original Hothouse main board and both daughterboards have been built before.
 * **Thin silkscreen.** The top silkscreen text is 0.03 to 0.14mm thick and mostly 0.6mm high or less, as in the Eagle design; the new `R`, `T`, `S` and header labels are 0.10 to 0.12mm thick. JLCPCB's stated minimums are 0.15mm and 1.0mm, so small text may print faintly.
 * **`R`, `T`, `S` labels.** A plastic pin header fitted to `J4`, `J5` or `J6` partly covers them. They are fully visible when the leads are soldered straight to the pads.
 * **Jack hole positions.** All three are computed, not measured. The nearest part is 2.0mm from a jack nut. See the [clearance check](../fabrication/tayda-drill-template.md#clearance-check).
-* **MIDI placement rotations.** The `CPL.csv` rotations of IC3 and D2 are worked out from JLCPCB's library footprints but have not been seen in a placement preview. See [Assembly Files](#assembly-files-1).
-* **MIDI input noise.** The layout check found no significant path into the audio, but it is an estimate and has not been measured. See [Noise Check](#noise-check).
 * **MIDI output short.** A TS (mono) plug in the MIDI output jack overloads R23. See [MIDI Output](#circuit-2).
 * **MIDI output noise.** Measured on the first board: a saturated MIDI output stream raises the audio noise floor about 9dB (8dB A-weighted, 3dB through a guitar speaker), a comb of tones at 5 to 16kHz up to −100dBFS. It comes from the loop current, most likely through `3V3_A` inside the Seed, not from the layout near the audio pads, and is inaudible in normal use. Not addressed; feeding R23 from `+3V3D` (Seed pin 38) is the test that would confirm the cause, and a candidate fix. See [MIDI_TX noise](../test_firmware/docs/AUDIO_TEST.md#midi_tx-noise).
+* **USB traffic noise.** Measured on the first board: the Seed sending over USB as fast as it can raises the audio noise floor about 7dB, with tones at the 1kHz USB frame rate's harmonics up to −100dBFS. It applies only while USB is connected and busy, and was not investigated further. See [AUDIO_TEST.md](../test_firmware/docs/AUDIO_TEST.md#first-board).
 * **`J6` clearances.** The distances to C17 and to the `SW_2` toggle body are tight, and the toggle body width is assumed. See [PCB](#pcb-2).
 * **Gerber differences.** Gerbers plotted from the KiCad main board were compared with the original ones: each layer was rendered beside the original gerber and the two compared pixel by pixel. Front copper, both solder masks, top paste, the outline and all 142 original holes are the same, with the new parts added. What differs: silkscreen fonts; top silkscreen that Eagle printed over pads is clipped at the solder mask; the OSHW logo moved 0.7mm; and on the back copper the plane is cut around the new tracks, its thermal relief gaps are wider, and it fills a few pockets between Seed pins that Eagle left empty.
 * **Editor check.** The projects, including the redrawn schematics, were built and checked with KiCad's command-line tools and scripts. Open them in the KiCad editors once before ordering boards.
