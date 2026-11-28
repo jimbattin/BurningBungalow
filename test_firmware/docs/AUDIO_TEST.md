@@ -130,3 +130,48 @@ read: gain −0.1/−0.2 dB, THD+N −76.4 to −78.8 dB, crosstalk −89 to −
 LED_PWM no change. IDLE's only spur was 60 Hz mains, at −113 to −109 dBFS (no spur, or a WARN, depending on the run).
 Two interference failures: MIDI_TX raised the noise 8–10 dB, with spurs up to −101 dBFS at the flood's 1041.67 Hz
 harmonics; USB raised it 6.6–7.6 dB, with spurs up to −100.5 dBFS at the 1 kHz start-of-frame harmonics.
+
+### MIDI_TX noise
+
+The MIDI_TX failure was traced with IDLE vs MIDI_TX captures in three cable setups (left channel; right within 1 dB):
+
+| Setup | Active | Noise, IDLE → MIDI_TX | 1041.67 Hz comb |
+|---|---|---|---|
+| MIDI loop cable OUT → IN | TX edges, loop current, MIDI IN | −103.3 → −93.1 dBFS | up to −100.6 dBFS |
+| No MIDI cable | TX edges only, no current | −103.8 → −103.7 dBFS | ≤ −124.6 dBFS |
+| MIDI OUT → a Daisy Pod's MIDI IN, pedal MIDI IN empty | TX edges, loop current | −103.8 → −92.7 dBFS | up to −100.0 dBFS |
+
+- **Not the layout near the audio pads.** With no cable, `MIDI_TX` still toggles 0.2mm from pad 16 and crosses both
+  input tracks, yet the noise does not rise.
+- **Not MIDI IN.** The comb is the same when the pedal's MIDI IN is idle.
+- **The MIDI OUT loop current.** The receiver is isolated, so the current leaves the Seed at pin 21 (`3V3_A`) and
+  returns at pin 14 (PB6); the board's ground plane does not carry it. The comb's lines follow the spectrum of the
+  TX-low current for the flood's 30-bit message (2 dB rms, including its null at the 5th harmonic), rising about
+  24 dB per decade above it: the coupling scales with the current's rate of change. L and R agree within 0.8 dB at
+  every harmonic, as a supply or reference effect would.
+- **Not separated:** a step load on the Seed's `3V3_A` regulator (the likely cause; LED_PWM, which switches about
+  3 mA from the digital 3.3V, adds nothing) or the current steps sinking through PB6 into the MCU's ground. Feeding
+  R23 from Seed pin 38 (`+3V3D`) instead of `3V3_A` and rerunning the test would tell them apart. An RC feed for R23
+  (e.g. 47R and 22µF from `3V3_A`) is the other candidate fix; it moves the switched current into the board's ground
+  plane and would need its own measurement. Slower TX edges would not help: the coupling follows the in-band
+  current.
+- **Knobs and EXP are unaffected.** Their spread is unchanged (e.g. 1.7 → 1.8 LSB standard deviation): the pots
+  read against `3V3_A` itself, so its ripple cancels.
+
+Audibility, MIDI loop cable fitted, three runs within 0.2 dB:
+
+| Weighting | IDLE | MIDI_TX | Rise |
+|---|---|---|---|
+| None, 47 Hz – 20 kHz | −103.8 dBFS | −94.4 dBFS | +9.4 dB |
+| A-weighted | −105.8 | −97.9 | +7.9 dB |
+| A-weighted, through a guitar speaker (80 Hz high-pass, 5 kHz low-pass, 2nd order) | −108.7 | −105.6 | +3.0 dB |
+
+About 95 % of the added A-weighted energy is between 5 and 16 kHz (55 % in 8 – 12 kHz), where guitar speakers roll off
+and the ear is less sensitive. Taking 0 dBFS as about 117 dB SPL (guitar peaks near −12 dBFS on a loud amp; the
+codec's full-scale voltage was not measured), the flood is about 19 dBA through a full-range monitor and about 11 dBA
+through a guitar speaker, against 30 – 35 dBA for a quiet room: inaudible in use. It becomes audible between notes
+only if a high-gain patch amplifies it, and only if it enters on the codec's input side, which the loopback cannot
+tell. The flood is a worst case (all-zero bytes back to back, the loop current on about 80 % of the time); MIDI
+clock alone switches about 1/50 as often and should stay below the IDLE floor (estimated, not measured).
+
+Not addressed for now: the MIDI_TX interference item stays a FAIL against the default limits on this board.

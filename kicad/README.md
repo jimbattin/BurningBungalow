@@ -345,7 +345,7 @@ Measured from the board file. Unlike the MIDI input, no estimate of the voltage 
 * **Plane island.** The fill around POT5 pad 1 is now a separate island, joined to the rest of the plane only through that pad.
 * **Supply.** The loop current is switched on `3V3_A`, the rail the pots and the expression pedal use as their ADC reference. See [3.3V Load](#33v-load).
 
-To confirm on a built board, run the test described under [Noise Check](#noise-check) with the pedal sending MIDI instead of receiving it. The [test_firmware](../test_firmware/README.md) audio test performs this measurement: its MIDI_TX condition sends MIDI OUT back to back and compares the spectra with the IDLE condition's, and its LED_PWM condition does the same for the LED lines.
+To confirm on a built board, run the test described under [Noise Check](#noise-check) with the pedal sending MIDI instead of receiving it. The [test_firmware](../test_firmware/README.md) audio test performs this measurement: its MIDI_TX condition sends MIDI OUT back to back and compares the spectra with the IDLE condition's, and its LED_PWM condition does the same for the LED lines. On the first board, `MIDI_TX`'s voltage edges added no measurable noise (with no cable in MIDI OUT, the noise rose 0.1dB); the noise comes from the loop current. See [MIDI_TX noise](../test_firmware/docs/AUDIO_TEST.md#midi_tx-noise).
 
 ### Jack And Wiring
 
@@ -400,7 +400,7 @@ Not in the table:
 Not known:
 
 * **Rail rating.** The Daisy Seed and Seed3 datasheets give no current rating for pin 21 or pin 38, only "+3V3 (output only)", so there is no margin figure to compare the load with.
-* **Ripple.** The MIDI output switches its 7.5mA on and off at the MIDI bit rate, 31.25kbit/s, on `3V3_A`. The ripple this leaves on the rail, and so on the pot and expression pedal readings, was not estimated. The [test_firmware](../test_firmware/README.md) audio test performs this measurement: it compares each knob's and the expression input's ADC spread in the MIDI_TX and LED_PWM conditions with the IDLE condition's (ADC jitter).
+* **Ripple.** The MIDI output switches its 7.5mA on and off at the MIDI bit rate, 31.25kbit/s, on `3V3_A`. The [test_firmware](../test_firmware/README.md) audio test measured it on the first board: the pot and expression readings are unaffected (they are ratiometric to `3V3_A`), but a saturated MIDI output stream raises the audio noise floor about 9dB, most likely through `3V3_A` inside the Seed. See [MIDI_TX noise](../test_firmware/docs/AUDIO_TEST.md#midi_tx-noise).
 
 ## Differences From The Eagle Design
 
@@ -513,7 +513,7 @@ kicad-cli pcb drc --schematic-parity --severity-all <name>.kicad_pcb
 * **MIDI placement rotations.** The `CPL.csv` rotations of IC3 and D2 are worked out from JLCPCB's library footprints but have not been seen in a placement preview. See [Assembly Files](#assembly-files-1).
 * **MIDI input noise.** The layout check found no significant path into the audio, but it is an estimate and has not been measured. See [Noise Check](#noise-check).
 * **MIDI output short.** A TS (mono) plug in the MIDI output jack overloads R23. See [MIDI Output](#circuit-2).
-* **MIDI output noise.** `MIDI_TX` runs next to the Seed's audio input pads and the loop current is switched on `3V3_A`. Neither effect was estimated or measured. See [Layout Near Audio](#layout-near-audio) and [3.3V Load](#33v-load).
+* **MIDI output noise.** Measured on the first board: a saturated MIDI output stream raises the audio noise floor about 9dB (8dB A-weighted, 3dB through a guitar speaker), a comb of tones at 5 to 16kHz up to −100dBFS. It comes from the loop current, most likely through `3V3_A` inside the Seed, not from the layout near the audio pads, and is inaudible in normal use. Not addressed; feeding R23 from `+3V3D` (Seed pin 38) is the test that would confirm the cause, and a candidate fix. See [MIDI_TX noise](../test_firmware/docs/AUDIO_TEST.md#midi_tx-noise).
 * **`J6` clearances.** The distances to C17 and to the `SW_2` toggle body are tight, and the toggle body width is assumed. See [PCB](#pcb-2).
 * **Gerber differences.** Gerbers plotted from the KiCad main board were compared with the original ones: each layer was rendered beside the original gerber and the two compared pixel by pixel. Front copper, both solder masks, top paste, the outline and all 142 original holes are the same, with the new parts added. What differs: silkscreen fonts; top silkscreen that Eagle printed over pads is clipped at the solder mask; the OSHW logo moved 0.7mm; and on the back copper the plane is cut around the new tracks, its thermal relief gaps are wider, and it fills a few pockets between Seed pins that Eagle left empty.
 * **Editor check.** The projects, including the redrawn schematics, were built and checked with KiCad's command-line tools and scripts. Open them in the KiCad editors once before ordering boards.
